@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>MEGAPOLIS — Ремонт под ключ в Тюмени</title>
+<title>MEGAPOLIS — Ремонт под ключ</title>
 <style>
 :root{--p:#ea580c;--ph:#c2410c;--d:#0f172a;--l:#f8fafc;--g:#64748b;--b:#e2e8f0;--ok:#16a34a}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
@@ -83,7 +83,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div class="c nav">
 <div class="logo" id="u-comp">MEGAPOLIS</div>
 <div class="hr">
-<a href="https://avito.ru" target="_blank" class="av" id="u-av1">🔵 Мы на Авито</a>
+<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" class="av" id="u-av1" style="display: inline-block;">🔵 Мы на Авито</a>
 <div>
 <a href="tel:+79824144627" class="hp" id="u-ph">+7 (982) 414 46 27</a>
 <span class="hc" id="u-ct">г. Тюмень, р-н Центральный</span>
@@ -97,7 +97,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <h1>Ремонт квартир и домов под ключ в Тюмени</h1>
 <p>Фиксированная смета без скрытых доплат, официальный договор, соблюдение сроков и фотоотчеты с объекта.</p>
 <a href="#calc" class="btn">Рассчитать смету онлайн</a>
-<a href="https://avito.ru" target="_blank" id="u-av2" class="btn btn-o">Отзывы и профиль на Авито</a>
+<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" id="u-av2" class="btn btn-o" style="display: inline-block;">Отзывы и профиль на Авито</a>
 </div>
 </section>
 
@@ -108,11 +108,11 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div>
 <div class="r2">
 <div class="fg"><label>Тип объекта</label><select id="c-obj" class="fc"><option value="1">Новостройка</option><option value="1.15">Вторичка (+15% демонтаж)</option><option value="1.25">Частный дом (+25%)</option></select></div>
-<div class="fg"><label>Базовый пакет по площади</label><select id="c-tp" class="fc"><option value="none" selected>Без пакета (только по прайсу)</option><option value="cosmetic">Косметический ремонт</option><option value="capital">Капитальный под ключ</option><option value="designer">Дизайнерский ремонт</option></select></div>
+<div class="fg"><label>Базовый пакет по площади</label><select id="c-tp" class="fc"><option value="none" selected="">Без пакета (только по прайсу)</option><option value="cosmetic">Косметический ремонт</option><option value="capital">Капитальный под ключ</option><option value="designer">Дизайнерский ремонт</option></select></div>
 </div>
-<div class="fg" id="aw"><label>Площадь: <strong id="av">50</strong> м²</label><input type="range" id="c-ar" min="10" max="250" value="50" class="fc" style="padding:0"></div>
+<div class="fg" id="aw" style="display: none;"><label>Площадь: <strong id="av">50</strong> м²</label><input type="range" id="c-ar" min="10" max="250" value="50" class="fc" style="padding:0" wfd-id="id0"></div>
 <div class="pk">
-<div class="pkt"><strong>Позиции из прайса:</strong><input type="text" id="ps" class="fc" style="width:190px;padding:5px 9px" placeholder="🔍 Поиск..." oninput="rList()"></div>
+<div class="pkt"><strong>Позиции из прайса:</strong><input type="text" id="ps" class="fc" style="width:190px;padding:5px 9px" placeholder="🔍 Поиск..." oninput="rList()" wfd-id="id1"></div>
 <div class="tabs" id="tabs"></div>
 <div class="sl" id="clist"></div>
 </div>
@@ -124,8 +124,8 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div class="tn" id="tot">0 ₽</div>
 <p style="font-size:13px;color:var(--g)">Мастер: <strong id="u-ms">Мгер</strong></p>
 <div class="bd" id="bd"></div>
-<div class="fg" style="margin-top:8px"><label>Ваше имя</label><input type="text" id="ln" class="fc" placeholder="Алексей"></div>
-<div class="fg"><label>Ваш телефон</label><input type="tel" id="lp" class="fc" placeholder="+7 (___) ___-__-__"></div>
+<div class="fg" style="margin-top:8px"><label>Ваше имя</label><input type="text" id="ln" class="fc" placeholder="Алексей" wfd-id="id52"></div>
+<div class="fg"><label>Ваш телефон</label><input type="tel" id="lp" class="fc" placeholder="+7 (___) ___-__-__" wfd-id="id53"></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
 <button type="button" class="btn" id="sub-btn" onclick="subLead()">Отправить заказ и смету мастеру</button>
@@ -160,7 +160,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div class="rf" id="rform">
 <h3 style="margin-bottom:10px">Оставить отзыв</h3>
 <div class="fg"><label>Оценка:</label><div id="sbox"><button type="button" class="sb active" onclick="sRat(1)">★</button><button type="button" class="sb active" onclick="sRat(2)">★</button><button type="button" class="sb active" onclick="sRat(3)">★</button><button type="button" class="sb active" onclick="sRat(4)">★</button><button type="button" class="sb active" onclick="sRat(5)">★</button></div></div>
-<div class="fg"><label>Ваше имя</label><input type="text" id="rn" class="fc"></div>
+<div class="fg"><label>Ваше имя</label><input type="text" id="rn" class="fc" wfd-id="id54"></div>
 <div class="fg"><label>Текст отзыва</label><textarea id="rt" rows="3" class="fc"></textarea></div>
 <button type="button" class="btn btn-s" onclick="subRev()">Опубликовать</button>
 <button type="button" class="btn btn-d btn-s" onclick="tRev()">Отмена</button>
@@ -174,56 +174,55 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <p><strong id="f-comp">MEGAPOLIS</strong> — Ремонт и отделка под ключ (<span id="f-ct">г. Тюмень, р-н Центральный</span>)</p>
 <p style="margin-top:6px">Телефон: <span id="f-ph">+7 (982) 414 46 27</span></p>
 <div class="fl">
-<a href="https://avito.ru" target="_blank" class="cb-btn" id="u-av3" style="border-color:#0284c7;color:#38bdf8">🔵 Наш профиль на Авито</a>
+<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" class="cb-btn" id="u-av3" style="border-color: rgb(2, 132, 199); color: rgb(56, 189, 248); display: inline-block;">🔵 Наш профиль на Авито</a>
 <button type="button" class="cb-btn" onclick="oCRM()">⚙️ Вход в CRM и Прайс</button>
 </div>
 </div>
 </footer>
 </div>
-
-<div class="modal" id="crm">
+<div class="modal" id="crm" style="display: none;">
 <div class="mi">
 <button type="button" class="cx" onclick="cCRM()">×</button>
-<div id="clog">
+<div id="clog" style="display: none;">
 <h2 style="margin-bottom:14px">Вход в CRM</h2>
-<div class="fg"><label>Пин-код</label><input type="password" id="pin" class="fc" placeholder="****"></div>
+<div class="fg"><label>Пин-код</label><input type="password" id="pin" class="fc" placeholder="****" wfd-id="id55"></div>
 <button type="button" class="btn" style="width:100%" onclick="chkPin()">Войти</button>
 </div>
-<div id="cpan" style="display:none">
+<div id="cpan" style="display: block;">
 <h2 style="text-align:left;margin-bottom:16px">Управление сайтом и CRM</h2>
 <div class="cs"><h3>📋 Заказы и сметы (<span id="lcnt">0</span>)</h3><div id="lbox" style="max-height:190px;overflow-y:auto"></div></div>
 <div class="cs">
-<h3>📸 Портфолио (<span id="pcnt">0</span>)</h3>
+<h3>📸 Портфолио (<span id="pcnt">3</span>)</h3>
 <div id="cpbox" style="max-height:150px;overflow-y:auto;margin-bottom:8px"></div>
 <div style="background:#f1f5f9;padding:10px;border-radius:8px">
-<div class="r2" style="margin-bottom:6px"><input type="text" id="npt" class="fc" placeholder="Объект (ЖК Айвазовский, 65 м²)"><input type="file" id="npf" accept="image/*" class="fc" style="padding:5px"></div>
-<input type="text" id="npd" class="fc" placeholder="Описание работ..." style="margin-bottom:6px">
+<div class="r2" style="margin-bottom:6px"><input type="text" id="npt" class="fc" placeholder="Объект (ЖК Айвазовский, 65 м²)" wfd-id="id56"><input type="file" id="npf" accept="image/*" class="fc" style="padding:5px" wfd-id="id57"></div>
+<input type="text" id="npd" class="fc" placeholder="Описание работ..." style="margin-bottom:6px" wfd-id="id58">
 <button type="button" class="btn btn-s" onclick="addP()">+ Добавить фото</button>
 </div>
 </div>
-<div class="cs"><h3>⭐ Отзывы (<span id="rcnt">0</span>)</h3><div id="crbox" style="max-height:140px;overflow-y:auto"></div></div>
+<div class="cs"><h3>⭐ Отзывы (<span id="rcnt">3</span>)</h3><div id="crbox" style="max-height:140px;overflow-y:auto"></div></div>
 <div class="cs">
 <h3>⚡ Массовая загрузка прайса (Категория | Название | Ед. | Цена)</h3>
 <textarea id="btxt" rows="3" class="fc" placeholder="Стены | Штукатурка стен | м² | 650"></textarea>
 <div style="margin-top:6px;display:flex;gap:8px"><button type="button" class="btn btn-s" onclick="bImp(false)">+ Добавить</button><button type="button" class="btn btn-d btn-s" onclick="bImp(true)">🔄 Заменить всё</button></div>
 </div>
 <div class="cs">
-<h3>📑 Прайс-лист (<span id="prcnt">0</span>)</h3>
+<h3>📑 Прайс-лист (<span id="prcnt">50</span>)</h3>
 <div id="aprices" style="max-height:210px;overflow-y:auto;margin-bottom:8px"></div>
-<div class="ar"><input type="text" id="nic" class="fc" value="Отделка"><input type="text" id="nin" class="fc" placeholder="Название"><input type="text" id="niu" class="fc" value="м²"><input type="number" id="nip" class="fc" placeholder="Цена"><button type="button" class="btn btn-s" onclick="addPr()">+</button></div>
+<div class="ar"><input type="text" id="nic" class="fc" value="Отделка" wfd-id="id59"><input type="text" id="nin" class="fc" placeholder="Название" wfd-id="id60"><input type="text" id="niu" class="fc" value="м²" wfd-id="id61"><input type="number" id="nip" class="fc" placeholder="Цена" wfd-id="id62"><button type="button" class="btn btn-s" onclick="addPr()">+</button></div>
 </div>
 <div class="cs">
 <h3>💰 Базовые пакеты (₽/м²)</h3>
-<div class="g3" style="gap:10px"><div class="fg"><label>Косметический</label><input type="number" id="ccos" class="fc"></div><div class="fg"><label>Капитальный</label><input type="number" id="ccap" class="fc"></div><div class="fg"><label>Дизайнерский</label><input type="number" id="cdes" class="fc"></div></div>
+<div class="g3" style="gap:10px"><div class="fg"><label>Косметический</label><input type="number" id="ccos" class="fc" wfd-id="id63"></div><div class="fg"><label>Капитальный</label><input type="number" id="ccap" class="fc" wfd-id="id64"></div><div class="fg"><label>Дизайнерский</label><input type="number" id="cdes" class="fc" wfd-id="id65"></div></div>
 </div>
 <div class="cs">
 <h3>🏢 Контакты, Авито, Telegram и GitHub</h3>
-<div class="r2"><div class="fg"><label>Компания</label><input type="text" id="ccomp" class="fc"></div><div class="fg"><label>Город и район</label><input type="text" id="ccity" class="fc"></div></div>
-<div class="r2"><div class="fg"><label>Телефон</label><input type="text" id="cphone" class="fc"></div><div class="fg"><label>Мастера</label><input type="text" id="cmast" class="fc"></div></div>
-<div class="r2"><div class="fg"><label>Ссылка на Авито</label><input type="url" id="cavito" class="fc"></div><div class="fg"><label>Пин-код CRM</label><input type="text" id="cpin" class="fc"></div></div>
-<div class="fg"><label>Telegram (BOT_TOKEN и ID канала)</label><div class="r2"><input type="text" id="ctgt" class="fc"><input type="text" id="ctgc" class="fc"></div><button type="button" class="btn btn-s" style="background:#0284c7;margin-top:6px" onclick="tTG()">Тест Telegram</button></div>
-<div class="fg"><label>Мессенджер MAX (TOKEN и CHAT_ID)</label><div class="r2"><input type="text" id="cmxt" class="fc"><input type="text" id="cmxc" class="fc"></div><button type="button" class="btn btn-d btn-s" style="margin-top:6px" onclick="tMX()">Тест MAX</button></div>
-<div class="fg"><label>🐙 Авто-публикация на GitHub (Репозиторий и Token)</label><div class="r2"><input type="text" id="cghr" class="fc" placeholder="MEGAPOLIS-sit/megapolis"><input type="password" id="cght" class="fc" placeholder="ghp_..."></div></div>
+<div class="r2"><div class="fg"><label>Компания</label><input type="text" id="ccomp" class="fc" wfd-id="id66"></div><div class="fg"><label>Город и район</label><input type="text" id="ccity" class="fc" wfd-id="id67"></div></div>
+<div class="r2"><div class="fg"><label>Телефон</label><input type="text" id="cphone" class="fc" wfd-id="id68"></div><div class="fg"><label>Мастера</label><input type="text" id="cmast" class="fc" wfd-id="id69"></div></div>
+<div class="r2"><div class="fg"><label>Ссылка на Авито</label><input type="url" id="cavito" class="fc" wfd-id="id70"></div><div class="fg"><label>Пин-код CRM</label><input type="text" id="cpin" class="fc" wfd-id="id71"></div></div>
+<div class="fg"><label>Telegram (BOT_TOKEN и ID канала)</label><div class="r2"><input type="text" id="ctgt" class="fc" wfd-id="id72"><input type="text" id="ctgc" class="fc" wfd-id="id73"></div><button type="button" class="btn btn-s" style="background:#0284c7;margin-top:6px" onclick="tTG()">Тест Telegram</button></div>
+<div class="fg"><label>Мессенджер MAX (TOKEN и CHAT_ID)</label><div class="r2"><input type="text" id="cmxt" class="fc" wfd-id="id74"><input type="text" id="cmxc" class="fc" wfd-id="id75"></div><button type="button" class="btn btn-d btn-s" style="margin-top:6px" onclick="tMX()">Тест MAX</button></div>
+<div class="fg"><label>🐙 Авто-публикация на GitHub (Репозиторий и Token)</label><div class="r2"><input type="text" id="cghr" class="fc" placeholder="MEGAPOLIS-sit/megapolis" wfd-id="id76"><input type="password" id="cght" class="fc" placeholder="ghp_..." wfd-id="id77"></div></div>
 </div>
 <button type="button" class="btn" style="width:100%;margin-bottom:8px" onclick="sCfg()">💾 Сохранить изменения в браузере</button>
 <button type="button" class="btn" style="width:100%;margin-bottom:8px;background:#1e293b" onclick="pushToGitHub()">🐙 Опубликовать сразу на GitHub</button>
@@ -233,9 +232,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 </div>
 </div>
 <div id="print-area"></div>
-
-<script id="app-data">const EMBEDDED_STATE = null;</script>
-
+<script id="app-data">const EMBEDDED_STATE = {"cfg":{"comp":"MEGAPOLIS","city":"г. Тюмень, р-н Центральный","phone":"+7 (982) 414 46 27","mast":"Мгер","avito":"https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile","pin":"2580","tgt":"9283122309:AAG_BkSiZrgUUhXgrk5vtw8O6Ux2dBCzjpE","tgc":"-1005693192554","mxt":"","mxc":"","ghr":"MEGAPOLIS-sit/megapolis","ght":"","pkg":{"cosmetic":10000,"capital":12000,"designer":15000},"prices":[{"id":1,"cat":"Ремонт комнат","name":"Ремонт ванной комнаты","unit":"м²","price":2000},{"id":2,"cat":"Ремонт комнат","name":"Ремонт кухни","unit":"м²","price":1500},{"id":3,"cat":"Ремонт комнат","name":"Ремонт туалета","unit":"м²","price":2000},{"id":4,"cat":"Ремонт комнат","name":"Ремонт балконов и лоджий","unit":"м²","price":2000},{"id":5,"cat":"Ремонт комнат","name":"Ремонт детской комнаты","unit":"м²","price":2000},{"id":6,"cat":"Ремонт комнат","name":"Ремонт жилых комнат","unit":"м²","price":2000},{"id":7,"cat":"Ремонт комнат","name":"Ремонт санузла","unit":"м²","price":2500},{"id":8,"cat":"Ремонт комнат","name":"Ремонт гостиной","unit":"м²","price":2000},{"id":9,"cat":"Ремонт комнат","name":"Ремонт спальни","unit":"м²","price":2000},{"id":10,"cat":"Ремонт комнат","name":"Ремонт прихожей","unit":"м²","price":2000},{"id":11,"cat":"Ремонт комнат","name":"Ремонт коридора","unit":"м²","price":2000},{"id":12,"cat":"Ремонт комнат","name":"Ремонт гардеробной","unit":"м²","price":2000},{"id":13,"cat":"Ремонт квартир","name":"Косметический ремонт квартиры","unit":"м²","price":10000},{"id":14,"cat":"Ремонт квартир","name":"Капитальный ремонт квартиры","unit":"м²","price":12000},{"id":15,"cat":"Ремонт квартир","name":"Дизайнерский ремонт квартир","unit":"м²","price":15000},{"id":16,"cat":"Ремонт квартир","name":"Ремонт в новостройке","unit":"м²","price":12000},{"id":17,"cat":"Ремонт квартир","name":"Премиальный ремонт квартиры","unit":"м²","price":10000},{"id":18,"cat":"Ремонт квартир","name":"Ремонт во вторичке","unit":"м²","price":12000},{"id":19,"cat":"Ремонт домов","name":"Капитальный ремонт дома","unit":"м²","price":12000},{"id":20,"cat":"Ремонт домов","name":"Косметический ремонт дома","unit":"м²","price":10000},{"id":21,"cat":"Ремонт домов","name":"Ремонт террасы","unit":"м²","price":10000},{"id":22,"cat":"Ремонт домов","name":"Премиальный ремонт дома","unit":"м²","price":15000},{"id":23,"cat":"Ремонт домов","name":"Дизайнерский ремонт дома","unit":"м²","price":15000},{"id":24,"cat":"Черновая отделка","name":"Черновая отделка квартир и домов","unit":"м²","price":12000},{"id":25,"cat":"Черновая отделка","name":"Возведение стен","unit":"м²","price":2000},{"id":26,"cat":"Черновая отделка","name":"Стяжка пола","unit":"м²","price":1000},{"id":27,"cat":"Черновая отделка","name":"Оштукатуривание стен","unit":"м²","price":1000},{"id":28,"cat":"Черновая отделка","name":"Оштукатуривание потолка","unit":"м²","price":1500},{"id":29,"cat":"Черновая отделка","name":"Шпатлевание стен","unit":"м²","price":1000},{"id":30,"cat":"Черновая отделка","name":"Шпатлевание потолка","unit":"м²","price":1500},{"id":31,"cat":"Черновая отделка","name":"Прокладка электропроводки","unit":"м²","price":1500},{"id":32,"cat":"Черновая отделка","name":"Прокладка системы водоснабжения","unit":"м²","price":1500},{"id":33,"cat":"Чистовая отделка","name":"Чистовая отделка квартир и домов","unit":"м²","price":2000},{"id":34,"cat":"Чистовая отделка","name":"Демонтаж отделки","unit":"м²","price":2000},{"id":35,"cat":"Чистовая отделка","name":"Снятие краски","unit":"м²","price":1500},{"id":36,"cat":"Чистовая отделка","name":"Отделка потолка","unit":"м²","price":2000},{"id":37,"cat":"Чистовая отделка","name":"Нанесение грунтовки под обои","unit":"м²","price":200},{"id":38,"cat":"Чистовая отделка","name":"Поклейка обоев","unit":"м²","price":1500},{"id":39,"cat":"Чистовая отделка","name":"Покраска стен","unit":"м²","price":2000},{"id":40,"cat":"Чистовая отделка","name":"Нанесение штукатурки","unit":"м²","price":1000},{"id":41,"cat":"Чистовая отделка","name":"Укладка ламината","unit":"м²","price":1000},{"id":42,"cat":"Чистовая отделка","name":"Укладка плитки","unit":"м²","price":2500},{"id":43,"cat":"Дополнительные услуги","name":"Перепланировка квартир","unit":"усл.","price":2000},{"id":44,"cat":"Дополнительные услуги","name":"Планировочное решение","unit":"усл.","price":2000},{"id":45,"cat":"Дополнительные услуги","name":"Дизайн-проект","unit":"усл.","price":15000},{"id":46,"cat":"Дополнительные услуги","name":"Консультация по ремонту","unit":"усл.","price":1500},{"id":47,"cat":"Дополнительные услуги","name":"Выезд на замер","unit":"усл.","price":0},{"id":48,"cat":"Дополнительные услуги","name":"Составление сметы на ремонт","unit":"усл.","price":1500},{"id":49,"cat":"Дополнительные услуги","name":"Технический проект","unit":"усл.","price":2000},{"id":50,"cat":"Дополнительные услуги","name":"Демонтажные работы","unit":"м²","price":2000}]},"ports":[{"title":"ЖК «Европейский», 68 м²","desc":"Капитальный ремонт под ключ за 45 дней. Скрытые двери, керамогранит.","img":"https://unsplash.com"},{"title":"ул. Республики, 52 м²","desc":"Ремонт во вторичке с полной заменой электрики и сантехники.","img":"https://unsplash.com"},{"title":"Коттедж в п. Патрушева, 140 м²","desc":"Комплексная отделка дома, теплые полы, декоративная штукатурка.","img":"https://unsplash.com"}],"revs":[{"name":"Дмитрий В.","rating":5,"date":"14.12.2026","text":"Обращались в MEGAPOLIS по ремонту двушки. Мастер Мгер всё четко контролировал, смета не выросла ни на рубль."},{"name":"Елена Соколова","rating":5,"date":"02.12.2026","text":"Сделали ванную и кухню аккуратно, после себя оставили чистоту. Удобно, что сразу посчитали на сайте."},{"name":"Игорь К.","rating":4,"date":"19.11.2026","text":"Качество плитки и покраски отличное. Немного задержали доставку дверей поставщики, но ребята всё установили."}]};</script>
 <script id="app-logic">
 const dPr=[
 {id:1,cat:"Ремонт комнат",name:"Ремонт ванной комнаты",unit:"м²",price:2000},
