@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ru"><head>
+<html lang="ru">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>MEGAPOLIS — Ремонт под ключ в Тюмени</title>
@@ -82,7 +83,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div class="c nav">
 <div class="logo" id="u-comp">MEGAPOLIS</div>
 <div class="hr">
-<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" class="av" id="u-av1" style="display: inline-block;">🔵 Мы на Авито</a>
+<a href="https://avito.ru" target="_blank" class="av" id="u-av1">🔵 Мы на Авито</a>
 <div>
 <a href="tel:+79824144627" class="hp" id="u-ph">+7 (982) 414 46 27</a>
 <span class="hc" id="u-ct">г. Тюмень, р-н Центральный</span>
@@ -96,7 +97,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <h1>Ремонт квартир и домов под ключ в Тюмени</h1>
 <p>Фиксированная смета без скрытых доплат, официальный договор, соблюдение сроков и фотоотчеты с объекта.</p>
 <a href="#calc" class="btn">Рассчитать смету онлайн</a>
-<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" id="u-av2" class="btn btn-o" style="display: inline-block;">Отзывы и профиль на Авито</a>
+<a href="https://avito.ru" target="_blank" id="u-av2" class="btn btn-o">Отзывы и профиль на Авито</a>
 </div>
 </section>
 
@@ -107,22 +108,22 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div>
 <div class="r2">
 <div class="fg"><label>Тип объекта</label><select id="c-obj" class="fc"><option value="1">Новостройка</option><option value="1.15">Вторичка (+15% демонтаж)</option><option value="1.25">Частный дом (+25%)</option></select></div>
-<div class="fg"><label>Базовый пакет по площади</label><select id="c-tp" class="fc"><option value="none">Без пакета (только по прайсу)</option><option value="cosmetic">Косметический ремонт</option><option value="capital" selected="">Капитальный под ключ</option><option value="designer">Дизайнерский ремонт</option></select></div>
+<div class="fg"><label>Базовый пакет по площади</label><select id="c-tp" class="fc"><option value="none" selected>Без пакета (только по прайсу)</option><option value="cosmetic">Косметический ремонт</option><option value="capital">Капитальный под ключ</option><option value="designer">Дизайнерский ремонт</option></select></div>
 </div>
-<div class="fg" id="aw" style="display: block;"><label>Площадь: <strong id="av">50</strong> м²</label><input type="range" id="c-ar" min="10" max="250" value="50" class="fc" style="padding:0"></div>
+<div class="fg" id="aw"><label>Площадь: <strong id="av">50</strong> м²</label><input type="range" id="c-ar" min="10" max="250" value="50" class="fc" style="padding:0"></div>
 <div class="pk">
 <div class="pkt"><strong>Позиции из прайса:</strong><input type="text" id="ps" class="fc" style="width:190px;padding:5px 9px" placeholder="🔍 Поиск..." oninput="rList()"></div>
-<div class="tabs" id="tabs"><button type="button" class="tab active" onclick="actCat='Все';rTabs();rList()">Все</button><button type="button" class="tab " onclick="actCat='Демонтаж';rTabs();rList()">Демонтаж</button><button type="button" class="tab " onclick="actCat='Стены';rTabs();rList()">Стены</button><button type="button" class="tab " onclick="actCat='Полы';rTabs();rList()">Полы</button><button type="button" class="tab " onclick="actCat='Плитка';rTabs();rList()">Плитка</button><button type="button" class="tab " onclick="actCat='Электрика';rTabs();rList()">Электрика</button><button type="button" class="tab " onclick="actCat='Сантехника';rTabs();rList()">Сантехника</button><button type="button" class="tab " onclick="actCat='Двери и потолки';rTabs();rList()">Двери и потолки</button><button type="button" class="tab " onclick="actCat='Материалы';rTabs();rList()">Материалы</button></div>
-<div class="sl" id="clist"><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Демонтаж старых покрытий / обоев</div><div style="font-size:11px;color:var(--g)">Демонтаж • 250 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(1,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Штукатурка стен по маякам</div><div style="font-size:11px;color:var(--g)">Стены • 650 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(2,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Шпаклевка стен под обои</div><div style="font-size:11px;color:var(--g)">Стены • 450 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(3,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Поклейка обоев</div><div style="font-size:11px;color:var(--g)">Стены • 350 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(4,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Покраска стен в 2 слоя</div><div style="font-size:11px;color:var(--g)">Стены • 400 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(5,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Стяжка пола по маякам</div><div style="font-size:11px;color:var(--g)">Полы • 750 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(6,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Укладка ламината / кварцвинила</div><div style="font-size:11px;color:var(--g)">Полы • 500 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(7,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Укладка керамогранита / плитки</div><div style="font-size:11px;color:var(--g)">Плитка • 1&nbsp;600 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(8,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Монтаж электроточки (розетка/выключатель)</div><div style="font-size:11px;color:var(--g)">Электрика • 600 ₽/точка</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(9,this.value)"><span style="font-size:11px;color:var(--g);width:32px">точка</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Разводка сантехники (точка)</div><div style="font-size:11px;color:var(--g)">Сантехника • 2&nbsp;500 ₽/точка</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(10,this.value)"><span style="font-size:11px;color:var(--g);width:32px">точка</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Установка межкомнатной двери</div><div style="font-size:11px;color:var(--g)">Двери и потолки • 3&nbsp;500 ₽/шт.</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(11,this.value)"><span style="font-size:11px;color:var(--g);width:32px">шт.</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Натяжной потолок с установкой</div><div style="font-size:11px;color:var(--g)">Двери и потолки • 700 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(12,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div><div class="pr" style=""><div style="flex:1"><div style="font-weight:600;font-size:13px">Черновые материалы (комплект)</div><div style="font-size:11px;color:var(--g)">Материалы • 4&nbsp;500 ₽/м²</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="" placeholder="0" class="qi" oninput="sQty(13,this.value)"><span style="font-size:11px;color:var(--g);width:32px">м²</span></div></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="sl" id="clist"></div>
 </div>
 </div>
 
 <div class="rb">
 <div>
 <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--g);font-size:13px">Предварительная смета:</span><button type="button" onclick="rst()" style="background:none;border:none;color:#ef4444;font-size:12px;cursor:pointer;text-decoration:underline">Сбросить</button></div>
-<div class="tn" id="tot">425&nbsp;000 ₽</div>
+<div class="tn" id="tot">0 ₽</div>
 <p style="font-size:13px;color:var(--g)">Мастер: <strong id="u-ms">Мгер</strong></p>
-<div class="bd" id="bd"><div class="bl"><span>Капитальный пакет (50 м²)</span><strong>425&nbsp;000 ₽</strong></div></div>
+<div class="bd" id="bd"></div>
 <div class="fg" style="margin-top:8px"><label>Ваше имя</label><input type="text" id="ln" class="fc" placeholder="Алексей"></div>
 <div class="fg"><label>Ваш телефон</label><input type="tel" id="lp" class="fc" placeholder="+7 (___) ___-__-__"></div>
 </div>
@@ -142,7 +143,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <section id="port" style="background:#fff">
 <div class="c">
 <h2>Выполненные объекты</h2>
-<div class="g3" id="plist"><div class="card"><img src="https://unsplash.com"><div class="cb"><div style="font-weight:700;font-size:16px;margin-bottom:5px">ЖК «Европейский», 68 м²</div><p style="font-size:13px;color:var(--g)">Капитальный ремонт под ключ за 45 дней. Скрытые двери, керамогранит.</p></div></div><div class="card"><img src="https://unsplash.com"><div class="cb"><div style="font-weight:700;font-size:16px;margin-bottom:5px">ул. Республики, 52 м²</div><p style="font-size:13px;color:var(--g)">Ремонт во вторичке с полной заменой электрики и сантехники.</p></div></div><div class="card"><img src="https://unsplash.com"><div class="cb"><div style="font-weight:700;font-size:16px;margin-bottom:5px">Коттедж в п. Патрушева, 140 м²</div><p style="font-size:13px;color:var(--g)">Комплексная отделка дома, теплые полы, декоративная штукатурка.</p></div></div></div>
+<div class="g3" id="plist"></div>
 </div>
 </section>
 
@@ -164,7 +165,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <button type="button" class="btn btn-s" onclick="subRev()">Опубликовать</button>
 <button type="button" class="btn btn-d btn-s" onclick="tRev()">Отмена</button>
 </div>
-<div class="g3" id="rlist"><div class="card"><div class="cb"><div style="display:flex;justify-content:space-between"><span class="st">★★★★★</span><small style="color:var(--g)">14.12.2026</small></div><div style="font-weight:700;margin:4px 0">Дмитрий В.</div><p style="font-size:13px;color:var(--g)">Обращались в MEGAPOLIS по ремонту двушки. Мастер Мгер всё четко контролировал, смета не выросла ни на рубль.</p></div></div><div class="card"><div class="cb"><div style="display:flex;justify-content:space-between"><span class="st">★★★★★</span><small style="color:var(--g)">02.12.2026</small></div><div style="font-weight:700;margin:4px 0">Елена Соколова</div><p style="font-size:13px;color:var(--g)">Сделали ванную и кухню аккуратно, после себя оставили чистоту. Удобно, что сразу посчитали на сайте.</p></div></div><div class="card"><div class="cb"><div style="display:flex;justify-content:space-between"><span class="st">★★★★☆</span><small style="color:var(--g)">19.11.2026</small></div><div style="font-weight:700;margin:4px 0">Игорь К.</div><p style="font-size:13px;color:var(--g)">Качество плитки и покраски отличное. Немного задержали доставку дверей поставщики, но ребята всё установили.</p></div></div></div>
+<div class="g3" id="rlist"></div>
 </div>
 </section>
 
@@ -173,42 +174,42 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <p><strong id="f-comp">MEGAPOLIS</strong> — Ремонт и отделка под ключ (<span id="f-ct">г. Тюмень, р-н Центральный</span>)</p>
 <p style="margin-top:6px">Телефон: <span id="f-ph">+7 (982) 414 46 27</span></p>
 <div class="fl">
-<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" class="cb-btn" id="u-av3" style="border-color: rgb(2, 132, 199); color: rgb(56, 189, 248); display: inline-block;">🔵 Наш профиль на Авито</a>
+<a href="https://avito.ru" target="_blank" class="cb-btn" id="u-av3" style="border-color:#0284c7;color:#38bdf8">🔵 Наш профиль на Авито</a>
 <button type="button" class="cb-btn" onclick="oCRM()">⚙️ Вход в CRM и Прайс</button>
 </div>
 </div>
 </footer>
 </div>
 
-<div class="modal" id="crm" style="display: none;">
+<div class="modal" id="crm">
 <div class="mi">
 <button type="button" class="cx" onclick="cCRM()">×</button>
-<div id="clog" style="display: none;">
+<div id="clog">
 <h2 style="margin-bottom:14px">Вход в CRM</h2>
 <div class="fg"><label>Пин-код</label><input type="password" id="pin" class="fc" placeholder="****"></div>
 <button type="button" class="btn" style="width:100%" onclick="chkPin()">Войти</button>
 </div>
-<div id="cpan" style="display: block;">
+<div id="cpan" style="display:none">
 <h2 style="text-align:left;margin-bottom:16px">Управление сайтом и CRM</h2>
-<div class="cs"><h3>📋 Заказы и сметы (<span id="lcnt">2</span>)</h3><div id="lbox" style="max-height:190px;overflow-y:auto"><div class="ib"><b>fktrctq</b> — <a href="tel:8 985 455 35 55">8 985 455 35 55</a> | <b>425&nbsp;000 ₽</b><br><small style="color:var(--g)">27.12.2026, 12:46:19 | Капитальный пакет (50 м²)</small></div><div class="ib"><b>fktrctq</b> — <a href="tel:+7 985 566 25 37">+7 985 566 25 37</a> | <b>425&nbsp;000 ₽</b><br><small style="color:var(--g)">27.12.2026, 12:45:49 | Капитальный пакет (50 м²)</small></div></div></div>
+<div class="cs"><h3>📋 Заказы и сметы (<span id="lcnt">0</span>)</h3><div id="lbox" style="max-height:190px;overflow-y:auto"></div></div>
 <div class="cs">
-<h3>📸 Портфолио (<span id="pcnt">3</span>)</h3>
-<div id="cpbox" style="max-height:150px;overflow-y:auto;margin-bottom:8px"><div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>ЖК «Европейский», 68 м²</b><br><small>Капитальный ремонт под ключ за 45 дней. Скрытые двери, керамогранит.</small></div><button type="button" class="btn btn-x btn-s" onclick="ports.splice(0,1);setStore('mega_ports_v2',ports);rPorts();lCRM()">✕</button></div><div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>ул. Республики, 52 м²</b><br><small>Ремонт во вторичке с полной заменой электрики и сантехники.</small></div><button type="button" class="btn btn-x btn-s" onclick="ports.splice(1,1);setStore('mega_ports_v2',ports);rPorts();lCRM()">✕</button></div><div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>Коттедж в п. Патрушева, 140 м²</b><br><small>Комплексная отделка дома, теплые полы, декоративная штукатурка.</small></div><button type="button" class="btn btn-x btn-s" onclick="ports.splice(2,1);setStore('mega_ports_v2',ports);rPorts();lCRM()">✕</button></div></div>
+<h3>📸 Портфолио (<span id="pcnt">0</span>)</h3>
+<div id="cpbox" style="max-height:150px;overflow-y:auto;margin-bottom:8px"></div>
 <div style="background:#f1f5f9;padding:10px;border-radius:8px">
 <div class="r2" style="margin-bottom:6px"><input type="text" id="npt" class="fc" placeholder="Объект (ЖК Айвазовский, 65 м²)"><input type="file" id="npf" accept="image/*" class="fc" style="padding:5px"></div>
 <input type="text" id="npd" class="fc" placeholder="Описание работ..." style="margin-bottom:6px">
 <button type="button" class="btn btn-s" onclick="addP()">+ Добавить фото</button>
 </div>
 </div>
-<div class="cs"><h3>⭐ Отзывы (<span id="rcnt">3</span>)</h3><div id="crbox" style="max-height:140px;overflow-y:auto"><div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>Дмитрий В.</b> (5★)<br><small>Обращались в MEGAPOLIS по ремонту двушки. Мастер Мгер всё четко контролировал, смета не выросла ни на рубль.</small></div><button type="button" class="btn btn-x btn-s" onclick="revs.splice(0,1);setStore('mega_revs_v2',revs);rRev('all');lCRM()">✕</button></div><div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>Елена Соколова</b> (5★)<br><small>Сделали ванную и кухню аккуратно, после себя оставили чистоту. Удобно, что сразу посчитали на сайте.</small></div><button type="button" class="btn btn-x btn-s" onclick="revs.splice(1,1);setStore('mega_revs_v2',revs);rRev('all');lCRM()">✕</button></div><div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>Игорь К.</b> (4★)<br><small>Качество плитки и покраски отличное. Немного задержали доставку дверей поставщики, но ребята всё установили.</small></div><button type="button" class="btn btn-x btn-s" onclick="revs.splice(2,1);setStore('mega_revs_v2',revs);rRev('all');lCRM()">✕</button></div></div></div>
+<div class="cs"><h3>⭐ Отзывы (<span id="rcnt">0</span>)</h3><div id="crbox" style="max-height:140px;overflow-y:auto"></div></div>
 <div class="cs">
 <h3>⚡ Массовая загрузка прайса (Категория | Название | Ед. | Цена)</h3>
 <textarea id="btxt" rows="3" class="fc" placeholder="Стены | Штукатурка стен | м² | 650"></textarea>
 <div style="margin-top:6px;display:flex;gap:8px"><button type="button" class="btn btn-s" onclick="bImp(false)">+ Добавить</button><button type="button" class="btn btn-d btn-s" onclick="bImp(true)">🔄 Заменить всё</button></div>
 </div>
 <div class="cs">
-<h3>📑 Прайс-лист (<span id="prcnt">13</span>)</h3>
-<div id="aprices" style="max-height:210px;overflow-y:auto;margin-bottom:8px"><div class="ar"><input class="fc" value="Демонтаж" onchange="cfg.prices[0].cat=this.value;init()"><input class="fc" value="Демонтаж старых покрытий / обоев" onchange="cfg.prices[0].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[0].unit=this.value;init()"><input type="number" class="fc" value="250" onchange="cfg.prices[0].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(0,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Стены" onchange="cfg.prices[1].cat=this.value;init()"><input class="fc" value="Штукатурка стен по маякам" onchange="cfg.prices[1].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[1].unit=this.value;init()"><input type="number" class="fc" value="650" onchange="cfg.prices[1].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(1,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Стены" onchange="cfg.prices[2].cat=this.value;init()"><input class="fc" value="Шпаклевка стен под обои" onchange="cfg.prices[2].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[2].unit=this.value;init()"><input type="number" class="fc" value="450" onchange="cfg.prices[2].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(2,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Стены" onchange="cfg.prices[3].cat=this.value;init()"><input class="fc" value="Поклейка обоев" onchange="cfg.prices[3].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[3].unit=this.value;init()"><input type="number" class="fc" value="350" onchange="cfg.prices[3].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(3,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Стены" onchange="cfg.prices[4].cat=this.value;init()"><input class="fc" value="Покраска стен в 2 слоя" onchange="cfg.prices[4].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[4].unit=this.value;init()"><input type="number" class="fc" value="400" onchange="cfg.prices[4].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(4,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Полы" onchange="cfg.prices[5].cat=this.value;init()"><input class="fc" value="Стяжка пола по маякам" onchange="cfg.prices[5].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[5].unit=this.value;init()"><input type="number" class="fc" value="750" onchange="cfg.prices[5].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(5,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Полы" onchange="cfg.prices[6].cat=this.value;init()"><input class="fc" value="Укладка ламината / кварцвинила" onchange="cfg.prices[6].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[6].unit=this.value;init()"><input type="number" class="fc" value="500" onchange="cfg.prices[6].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(6,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Плитка" onchange="cfg.prices[7].cat=this.value;init()"><input class="fc" value="Укладка керамогранита / плитки" onchange="cfg.prices[7].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[7].unit=this.value;init()"><input type="number" class="fc" value="1600" onchange="cfg.prices[7].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(7,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Электрика" onchange="cfg.prices[8].cat=this.value;init()"><input class="fc" value="Монтаж электроточки (розетка/выключатель)" onchange="cfg.prices[8].name=this.value;init()"><input class="fc" value="точка" onchange="cfg.prices[8].unit=this.value;init()"><input type="number" class="fc" value="600" onchange="cfg.prices[8].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(8,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Сантехника" onchange="cfg.prices[9].cat=this.value;init()"><input class="fc" value="Разводка сантехники (точка)" onchange="cfg.prices[9].name=this.value;init()"><input class="fc" value="точка" onchange="cfg.prices[9].unit=this.value;init()"><input type="number" class="fc" value="2500" onchange="cfg.prices[9].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(9,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Двери и потолки" onchange="cfg.prices[10].cat=this.value;init()"><input class="fc" value="Установка межкомнатной двери" onchange="cfg.prices[10].name=this.value;init()"><input class="fc" value="шт." onchange="cfg.prices[10].unit=this.value;init()"><input type="number" class="fc" value="3500" onchange="cfg.prices[10].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(10,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Двери и потолки" onchange="cfg.prices[11].cat=this.value;init()"><input class="fc" value="Натяжной потолок с установкой" onchange="cfg.prices[11].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[11].unit=this.value;init()"><input type="number" class="fc" value="700" onchange="cfg.prices[11].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(11,1);lCRM();init()">✕</button></div><div class="ar"><input class="fc" value="Материалы" onchange="cfg.prices[12].cat=this.value;init()"><input class="fc" value="Черновые материалы (комплект)" onchange="cfg.prices[12].name=this.value;init()"><input class="fc" value="м²" onchange="cfg.prices[12].unit=this.value;init()"><input type="number" class="fc" value="4500" onchange="cfg.prices[12].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(12,1);lCRM();init()">✕</button></div></div>
+<h3>📑 Прайс-лист (<span id="prcnt">0</span>)</h3>
+<div id="aprices" style="max-height:210px;overflow-y:auto;margin-bottom:8px"></div>
 <div class="ar"><input type="text" id="nic" class="fc" value="Отделка"><input type="text" id="nin" class="fc" placeholder="Название"><input type="text" id="niu" class="fc" value="м²"><input type="number" id="nip" class="fc" placeholder="Цена"><button type="button" class="btn btn-s" onclick="addPr()">+</button></div>
 </div>
 <div class="cs">
@@ -216,38 +217,77 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div class="g3" style="gap:10px"><div class="fg"><label>Косметический</label><input type="number" id="ccos" class="fc"></div><div class="fg"><label>Капитальный</label><input type="number" id="ccap" class="fc"></div><div class="fg"><label>Дизайнерский</label><input type="number" id="cdes" class="fc"></div></div>
 </div>
 <div class="cs">
-<h3>🏢 Контакты, Авито и Telegram / MAX</h3>
+<h3>🏢 Контакты, Авито, Telegram и GitHub</h3>
 <div class="r2"><div class="fg"><label>Компания</label><input type="text" id="ccomp" class="fc"></div><div class="fg"><label>Город и район</label><input type="text" id="ccity" class="fc"></div></div>
 <div class="r2"><div class="fg"><label>Телефон</label><input type="text" id="cphone" class="fc"></div><div class="fg"><label>Мастера</label><input type="text" id="cmast" class="fc"></div></div>
 <div class="r2"><div class="fg"><label>Ссылка на Авито</label><input type="url" id="cavito" class="fc"></div><div class="fg"><label>Пин-код CRM</label><input type="text" id="cpin" class="fc"></div></div>
 <div class="fg"><label>Telegram (BOT_TOKEN и ID канала)</label><div class="r2"><input type="text" id="ctgt" class="fc"><input type="text" id="ctgc" class="fc"></div><button type="button" class="btn btn-s" style="background:#0284c7;margin-top:6px" onclick="tTG()">Тест Telegram</button></div>
 <div class="fg"><label>Мессенджер MAX (TOKEN и CHAT_ID)</label><div class="r2"><input type="text" id="cmxt" class="fc"><input type="text" id="cmxc" class="fc"></div><button type="button" class="btn btn-d btn-s" style="margin-top:6px" onclick="tMX()">Тест MAX</button></div>
+<div class="fg"><label>🐙 Авто-публикация на GitHub (Репозиторий и Token)</label><div class="r2"><input type="text" id="cghr" class="fc" placeholder="MEGAPOLIS-sit/megapolis"><input type="password" id="cght" class="fc" placeholder="ghp_..."></div></div>
 </div>
 <button type="button" class="btn" style="width:100%;margin-bottom:8px" onclick="sCfg()">💾 Сохранить изменения в браузере</button>
-<button type="button" class="btn" style="width:100%;margin-bottom:8px;background:#0284c7" onclick="exportHTML()">⬇️ Скачать готовый index.html с моими изменениями</button>
+<button type="button" class="btn" style="width:100%;margin-bottom:8px;background:#1e293b" onclick="pushToGitHub()">🐙 Опубликовать сразу на GitHub</button>
+<button type="button" class="btn" style="width:100%;margin-bottom:8px;background:#0284c7" onclick="exportGitHubHTML()">⬇️ Скачать чистый index.html для GitHub</button>
 <button type="button" class="btn" style="width:100%;background:var(--ok)" onclick="cpAv()">📋 Скопировать текст для Авито</button>
 </div>
 </div>
 </div>
 <div id="print-area"></div>
 
-<script id="app-data">const EMBEDDED_STATE = {"cfg":{"comp":"MEGAPOLIS","city":"г. Тюмень, р-н Центральный","phone":"+7 (982) 414 46 27","mast":"Мгер","avito":"https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile","pin":"2580","tgt":"9283122309:AAG_BkSiZrgUUhXgrk5vtw8O6Ux2dBCzjpE","tgc":"-1005693192554","mxt":"","mxc":"","pkg":{"cosmetic":4500,"capital":8500,"designer":14000},"prices":[{"id":1,"cat":"Демонтаж","name":"Демонтаж старых покрытий / обоев","unit":"м²","price":250},{"id":2,"cat":"Стены","name":"Штукатурка стен по маякам","unit":"м²","price":650},{"id":3,"cat":"Стены","name":"Шпаклевка стен под обои","unit":"м²","price":450},{"id":4,"cat":"Стены","name":"Поклейка обоев","unit":"м²","price":350},{"id":5,"cat":"Стены","name":"Покраска стен в 2 слоя","unit":"м²","price":400},{"id":6,"cat":"Полы","name":"Стяжка пола по маякам","unit":"м²","price":750},{"id":7,"cat":"Полы","name":"Укладка ламината / кварцвинила","unit":"м²","price":500},{"id":8,"cat":"Плитка","name":"Укладка керамогранита / плитки","unit":"м²","price":1600},{"id":9,"cat":"Электрика","name":"Монтаж электроточки (розетка/выключатель)","unit":"точка","price":600},{"id":10,"cat":"Сантехника","name":"Разводка сантехники (точка)","unit":"точка","price":2500},{"id":11,"cat":"Двери и потолки","name":"Установка межкомнатной двери","unit":"шт.","price":3500},{"id":12,"cat":"Двери и потолки","name":"Натяжной потолок с установкой","unit":"м²","price":700},{"id":13,"cat":"Материалы","name":"Черновые материалы (комплект)","unit":"м²","price":4500}]},"ports":[{"title":"ЖК «Европейский», 68 м²","desc":"Капитальный ремонт под ключ за 45 дней. Скрытые двери, керамогранит.","img":"https://unsplash.com"},{"title":"ул. Республики, 52 м²","desc":"Ремонт во вторичке с полной заменой электрики и сантехники.","img":"https://unsplash.com"},{"title":"Коттедж в п. Патрушева, 140 м²","desc":"Комплексная отделка дома, теплые полы, декоративная штукатурка.","img":"https://unsplash.com"}],"revs":[{"name":"Дмитрий В.","rating":5,"date":"14.12.2026","text":"Обращались в MEGAPOLIS по ремонту двушки. Мастер Мгер всё четко контролировал, смета не выросла ни на рубль."},{"name":"Елена Соколова","rating":5,"date":"02.12.2026","text":"Сделали ванную и кухню аккуратно, после себя оставили чистоту. Удобно, что сразу посчитали на сайте."},{"name":"Игорь К.","rating":4,"date":"19.11.2026","text":"Качество плитки и покраски отличное. Немного задержали доставку дверей поставщики, но ребята всё установили."}]};</script>
+<script id="app-data">const EMBEDDED_STATE = null;</script>
 
-<script>
+<script id="app-logic">
 const dPr=[
-{id:1,cat:"Демонтаж",name:"Демонтаж старых покрытий / обоев",unit:"м²",price:250},
-{id:2,cat:"Стены",name:"Штукатурка стен по маякам",unit:"м²",price:650},
-{id:3,cat:"Стены",name:"Шпаклевка стен под обои",unit:"м²",price:450},
-{id:4,cat:"Стены",name:"Поклейка обоев",unit:"м²",price:350},
-{id:5,cat:"Стены",name:"Покраска стен в 2 слоя",unit:"м²",price:400},
-{id:6,cat:"Полы",name:"Стяжка пола по маякам",unit:"м²",price:750},
-{id:7,cat:"Полы",name:"Укладка ламината / кварцвинила",unit:"м²",price:500},
-{id:8,cat:"Плитка",name:"Укладка керамогранита / плитки",unit:"м²",price:1600},
-{id:9,cat:"Электрика",name:"Монтаж электроточки (розетка/выключатель)",unit:"точка",price:600},
-{id:10,cat:"Сантехника",name:"Разводка сантехники (точка)",unit:"точка",price:2500},
-{id:11,cat:"Двери и потолки",name:"Установка межкомнатной двери",unit:"шт.",price:3500},
-{id:12,cat:"Двери и потолки",name:"Натяжной потолок с установкой",unit:"м²",price:700},
-{id:13,cat:"Материалы",name:"Черновые материалы (комплект)",unit:"м²",price:4500}
+{id:1,cat:"Ремонт комнат",name:"Ремонт ванной комнаты",unit:"м²",price:2000},
+{id:2,cat:"Ремонт комнат",name:"Ремонт кухни",unit:"м²",price:1500},
+{id:3,cat:"Ремонт комнат",name:"Ремонт туалета",unit:"м²",price:2000},
+{id:4,cat:"Ремонт комнат",name:"Ремонт балконов и лоджий",unit:"м²",price:2000},
+{id:5,cat:"Ремонт комнат",name:"Ремонт детской комнаты",unit:"м²",price:2000},
+{id:6,cat:"Ремонт комнат",name:"Ремонт жилых комнат",unit:"м²",price:2000},
+{id:7,cat:"Ремонт комнат",name:"Ремонт санузла",unit:"м²",price:2500},
+{id:8,cat:"Ремонт комнат",name:"Ремонт гостиной",unit:"м²",price:2000},
+{id:9,cat:"Ремонт комнат",name:"Ремонт спальни",unit:"м²",price:2000},
+{id:10,cat:"Ремонт комнат",name:"Ремонт прихожей",unit:"м²",price:2000},
+{id:11,cat:"Ремонт комнат",name:"Ремонт коридора",unit:"м²",price:2000},
+{id:12,cat:"Ремонт комнат",name:"Ремонт гардеробной",unit:"м²",price:2000},
+{id:13,cat:"Ремонт квартир",name:"Косметический ремонт квартиры",unit:"м²",price:10000},
+{id:14,cat:"Ремонт квартир",name:"Капитальный ремонт квартиры",unit:"м²",price:12000},
+{id:15,cat:"Ремонт квартир",name:"Дизайнерский ремонт квартир",unit:"м²",price:15000},
+{id:16,cat:"Ремонт квартир",name:"Ремонт в новостройке",unit:"м²",price:12000},
+{id:17,cat:"Ремонт квартир",name:"Премиальный ремонт квартиры",unit:"м²",price:10000},
+{id:18,cat:"Ремонт квартир",name:"Ремонт во вторичке",unit:"м²",price:12000},
+{id:19,cat:"Ремонт домов",name:"Капитальный ремонт дома",unit:"м²",price:12000},
+{id:20,cat:"Ремонт домов",name:"Косметический ремонт дома",unit:"м²",price:10000},
+{id:21,cat:"Ремонт домов",name:"Ремонт террасы",unit:"м²",price:10000},
+{id:22,cat:"Ремонт домов",name:"Премиальный ремонт дома",unit:"м²",price:15000},
+{id:23,cat:"Ремонт домов",name:"Дизайнерский ремонт дома",unit:"м²",price:15000},
+{id:24,cat:"Черновая отделка",name:"Черновая отделка квартир и домов",unit:"м²",price:12000},
+{id:25,cat:"Черновая отделка",name:"Возведение стен",unit:"м²",price:2000},
+{id:26,cat:"Черновая отделка",name:"Стяжка пола",unit:"м²",price:1000},
+{id:27,cat:"Черновая отделка",name:"Оштукатуривание стен",unit:"м²",price:1000},
+{id:28,cat:"Черновая отделка",name:"Оштукатуривание потолка",unit:"м²",price:1500},
+{id:29,cat:"Черновая отделка",name:"Шпатлевание стен",unit:"м²",price:1000},
+{id:30,cat:"Черновая отделка",name:"Шпатлевание потолка",unit:"м²",price:1500},
+{id:31,cat:"Черновая отделка",name:"Прокладка электропроводки",unit:"м²",price:1500},
+{id:32,cat:"Черновая отделка",name:"Прокладка системы водоснабжения",unit:"м²",price:1500},
+{id:33,cat:"Чистовая отделка",name:"Чистовая отделка квартир и домов",unit:"м²",price:2000},
+{id:34,cat:"Чистовая отделка",name:"Демонтаж отделки",unit:"м²",price:2000},
+{id:35,cat:"Чистовая отделка",name:"Снятие краски",unit:"м²",price:1500},
+{id:36,cat:"Чистовая отделка",name:"Отделка потолка",unit:"м²",price:2000},
+{id:37,cat:"Чистовая отделка",name:"Нанесение грунтовки под обои",unit:"м²",price:200},
+{id:38,cat:"Чистовая отделка",name:"Поклейка обоев",unit:"м²",price:1500},
+{id:39,cat:"Чистовая отделка",name:"Покраска стен",unit:"м²",price:2000},
+{id:40,cat:"Чистовая отделка",name:"Нанесение штукатурки",unit:"м²",price:1000},
+{id:41,cat:"Чистовая отделка",name:"Укладка ламината",unit:"м²",price:1000},
+{id:42,cat:"Чистовая отделка",name:"Укладка плитки",unit:"м²",price:2500},
+{id:43,cat:"Дополнительные услуги",name:"Перепланировка квартир",unit:"усл.",price:2000},
+{id:44,cat:"Дополнительные услуги",name:"Планировочное решение",unit:"усл.",price:2000},
+{id:45,cat:"Дополнительные услуги",name:"Дизайн-проект",unit:"усл.",price:15000},
+{id:46,cat:"Дополнительные услуги",name:"Консультация по ремонту",unit:"усл.",price:1500},
+{id:47,cat:"Дополнительные услуги",name:"Выезд на замер",unit:"усл.",price:0},
+{id:48,cat:"Дополнительные услуги",name:"Составление сметы на ремонт",unit:"усл.",price:1500},
+{id:49,cat:"Дополнительные услуги",name:"Технический проект",unit:"усл.",price:2000},
+{id:50,cat:"Дополнительные услуги",name:"Демонтажные работы",unit:"м²",price:2000}
 ];
 const dPo=[
 {title:"ЖК «Европейский», 68 м²",desc:"Капитальный ремонт под ключ за 45 дней. Скрытые двери, керамогранит.",img:"https://unsplash.com"},
@@ -263,7 +303,8 @@ const dCf={
 comp:"MEGAPOLIS",city:"г. Тюмень, р-н Центральный",phone:"+7 (982) 414 46 27",mast:"Мгер",
 avito:"https://avito.ru",pin:"2580",
 tgt:"9283122309:AAG_BkSiZrgUUhXgrk5vtw8O6Ux2dBCzjpE",tgc:"-1005693192554",mxt:"",mxc:"",
-pkg:{cosmetic:4500,capital:8500,designer:14000},prices:dPr
+ghr:"MEGAPOLIS-sit/megapolis",ght:"",
+pkg:{cosmetic:10000,capital:12000,designer:15000},prices:dPr
 };
 
 function getStore(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
@@ -273,10 +314,10 @@ const baseCfg=(EMBEDDED_STATE&&EMBEDDED_STATE.cfg)||dCf;
 const baseRevs=(EMBEDDED_STATE&&EMBEDDED_STATE.revs)||dRv;
 const basePorts=(EMBEDDED_STATE&&EMBEDDED_STATE.ports)||dPo;
 
-let cfg=getStore('mega_v13',baseCfg);
+let cfg=getStore('mega_v15',baseCfg);
 let leads=getStore('mega_leads',[]);
-let revs=getStore('mega_revs_v2',baseRevs);
-let ports=getStore('mega_ports_v2',basePorts);
+let revs=getStore('mega_revs_v4',baseRevs);
+let ports=getStore('mega_ports_v4',basePorts);
 let qtys={},actCat='Все',curRate=5;
 const $=id=>document.getElementById(id);
 
@@ -300,7 +341,8 @@ const q=$('ps').value.toLowerCase();
 const l=cfg.prices.filter(i=>(actCat==='Все'||(i.cat||'Отделка')===actCat)&&i.name.toLowerCase().includes(q));
 $('clist').innerHTML=l.map(i=>{
 const v=qtys[i.id]||0;
-return `<div class="pr" style="${v>0?'border-color:var(--p);background:#fff7ed':''}"><div style="flex:1"><div style="font-weight:600;font-size:13px">${i.name}</div><div style="font-size:11px;color:var(--g)">${i.cat} • ${i.price.toLocaleString('ru-RU')} ₽/${i.unit}</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="${v||''}" placeholder="0" class="qi" oninput="sQty(${i.id},this.value)"><span style="font-size:11px;color:var(--g);width:32px">${i.unit}</span></div></div>`;
+const prTxt=i.price===0?'Бесплатно':i.price.toLocaleString('ru-RU')+' ₽/'+i.unit;
+return `<div class="pr" style="${v>0?'border-color:var(--p);background:#fff7ed':''}"><div style="flex:1"><div style="font-weight:600;font-size:13px">${i.name}</div><div style="font-size:11px;color:var(--g)">${i.cat} • ${prTxt}</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="${v||''}" placeholder="0" class="qi" oninput="sQty(${i.id},this.value)"><span style="font-size:11px;color:var(--g);width:32px">${i.unit}</span></div></div>`;
 }).join('');
 }
 
@@ -315,12 +357,12 @@ $('aw').style.display=tp==='none'?'none':'block';
 let total=0,lines=[];
 if(tp!=='none'){
 const nm={cosmetic:'Косметический пакет',capital:'Капитальный пакет',designer:'Дизайнерский пакет'};
-const rate=Math.round((cfg.pkg[tp]||8500)*mult),cost=rate*area;
+const rate=Math.round((cfg.pkg[tp]||12000)*mult),cost=rate*area;
 total+=cost;lines.push({name:nm[tp],qty:area,unit:'м²',rate,cost});
 }
 cfg.prices.forEach(i=>{if(qtys[i.id]>0){const cost=Math.round(i.price*qtys[i.id]);total+=cost;lines.push({name:i.name,qty:qtys[i.id],unit:i.unit,rate:i.price,cost});}});
 $('tot').textContent=total.toLocaleString('ru-RU')+' ₽';
-$('bd').innerHTML=lines.length?lines.map(l=>`<div class="bl"><span>${l.name} (${l.qty} ${l.unit})</span><strong>${l.cost.toLocaleString('ru-RU')} ₽</strong></div>`).join(''):'<span style="color:var(--g)">Выберите пакет или позиции...</span>';
+$('bd').innerHTML=lines.length?lines.map(l=>`<div class="bl"><span>${l.name} (${l.qty} ${l.unit})</span><strong>${l.cost===0?'Бесплатно':l.cost.toLocaleString('ru-RU')+' ₽'}</strong></div>`).join(''):'<span style="color:var(--g)">Выберите пакет или позиции...</span>';
 return {area,objName,total,lines};
 }
 
@@ -333,7 +375,7 @@ async function subRev(){
 const name=$('rn').value.trim(),text=$('rt').value.trim();
 if(!name||!text)return alert('Заполните имя и отзыв');
 revs.unshift({name,rating:curRate,date:new Date().toLocaleDateString('ru-RU'),text});
-setStore('mega_revs_v2',revs);
+setStore('mega_revs_v4',revs);
 $('rn').value='';$('rt').value='';tRev();rRev('all');
 sendTG(`⭐ <b>Новый отзыв на сайте ${cfg.comp}!</b>\n👤 ${name} (${'★'.repeat(curRate)})\n💬 ${text}`);
 alert('Спасибо! Отзыв опубликован.');
@@ -360,7 +402,7 @@ const getUrl=base+'?chat_id='+encodeURIComponent(c)+'&parse_mode=HTML&text='+enc
 await fetch(getUrl,{mode:'no-cors'});
 ok=true;
 }catch(e2){
-err='Нет связи с api.telegram.org (проверьте интернет или VPN)';
+err='Нет связи с api.telegram.org';
 }
 }
 }
@@ -426,7 +468,7 @@ function chkPin(){if($('pin').value===cfg.pin){$('clog').style.display='none';$(
 function addP(){
 const t=$('npt').value.trim(),d=$('npd').value.trim(),f=$('npf');
 if(!t||!d)return alert('Заполните название и описание');
-const done=img=>{ports.unshift({title:t,desc:d,img});setStore('mega_ports_v2',ports);$('npt').value='';$('npd').value='';f.value='';rPorts();lCRM();};
+const done=img=>{ports.unshift({title:t,desc:d,img});setStore('mega_ports_v4',ports);$('npt').value='';$('npd').value='';f.value='';rPorts();lCRM();};
 if(f.files&&f.files[0]){const r=new FileReader();r.onload=e=>done(e.target.result);r.readAsDataURL(f.files[0]);}else done(dPo[0].img);
 }
 
@@ -447,12 +489,13 @@ function lCRM(){
 $('ccomp').value=cfg.comp;$('ccity').value=cfg.city;$('cphone').value=cfg.phone;$('cmast').value=cfg.mast;
 $('cavito').value=cfg.avito||'';$('cpin').value=cfg.pin;$('ctgt').value=cfg.tgt;$('ctgc').value=cfg.tgc;
 $('cmxt').value=cfg.mxt;$('cmxc').value=cfg.mxc;$('ccos').value=cfg.pkg.cosmetic;$('ccap').value=cfg.pkg.capital;$('cdes').value=cfg.pkg.designer;
+$('cghr').value=cfg.ghr||'MEGAPOLIS-sit/megapolis';$('cght').value=cfg.ght||'';
 $('lcnt').textContent=leads.length;
 $('lbox').innerHTML=leads.length?leads.map(l=>`<div class="ib"><b>${l.name}</b> — <a href="tel:${l.phone}">${l.phone}</a> | <b>${l.total}</b><br><small style="color:var(--g)">${l.date} | ${l.details}</small></div>`).join(''):'Заявок нет';
 $('pcnt').textContent=ports.length;
-$('cpbox').innerHTML=ports.map((p,i)=>`<div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>${p.title}</b><br><small>${p.desc}</small></div><button type="button" class="btn btn-x btn-s" onclick="ports.splice(${i},1);setStore('mega_ports_v2',ports);rPorts();lCRM()">✕</button></div>`).join('');
+$('cpbox').innerHTML=ports.map((p,i)=>`<div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>${p.title}</b><br><small>${p.desc}</small></div><button type="button" class="btn btn-x btn-s" onclick="ports.splice(${i},1);setStore('mega_ports_v4',ports);rPorts();lCRM()">✕</button></div>`).join('');
 $('rcnt').textContent=revs.length;
-$('crbox').innerHTML=revs.map((r,i)=>`<div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>${r.name}</b> (${r.rating}★)<br><small>${r.text}</small></div><button type="button" class="btn btn-x btn-s" onclick="revs.splice(${i},1);setStore('mega_revs_v2',revs);rRev('all');lCRM()">✕</button></div>`).join('');
+$('crbox').innerHTML=revs.map((r,i)=>`<div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>${r.name}</b> (${r.rating}★)<br><small>${r.text}</small></div><button type="button" class="btn btn-x btn-s" onclick="revs.splice(${i},1);setStore('mega_revs_v4',revs);rRev('all');lCRM()">✕</button></div>`).join('');
 $('prcnt').textContent=cfg.prices.length;
 $('aprices').innerHTML=cfg.prices.map((p,i)=>`<div class="ar"><input class="fc" value="${p.cat}" onchange="cfg.prices[${i}].cat=this.value;init()"><input class="fc" value="${p.name}" onchange="cfg.prices[${i}].name=this.value;init()"><input class="fc" value="${p.unit}" onchange="cfg.prices[${i}].unit=this.value;init()"><input type="number" class="fc" value="${p.price}" onchange="cfg.prices[${i}].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice(${i},1);lCRM();init()">✕</button></div>`).join('');
 }
@@ -460,25 +503,67 @@ $('aprices').innerHTML=cfg.prices.map((p,i)=>`<div class="ar"><input class="fc" 
 function sCfg(silent){
 cfg.comp=$('ccomp').value;cfg.city=$('ccity').value;cfg.phone=$('cphone').value;cfg.mast=$('cmast').value;
 cfg.avito=$('cavito').value.trim();cfg.pin=$('cpin').value;cfg.tgt=$('ctgt').value;cfg.tgc=$('ctgc').value;
-cfg.mxt=$('cmxt').value;cfg.mxc=$('cmxc').value;cfg.pkg.cosmetic=parseInt($('ccos').value)||4500;cfg.pkg.capital=parseInt($('ccap').value)||8500;cfg.pkg.designer=parseInt($('cdes').value)||14000;
-setStore('mega_v13',cfg);init();
+cfg.mxt=$('cmxt').value;cfg.mxc=$('cmxc').value;
+cfg.ghr=$('cghr').value.trim();cfg.ght=$('cght').value.trim();
+cfg.pkg.cosmetic=parseInt($('ccos').value)||10000;cfg.pkg.capital=parseInt($('ccap').value)||12000;cfg.pkg.designer=parseInt($('cdes').value)||15000;
+setStore('mega_v15',cfg);init();
 if(!silent)alert('Сохранено в браузере!');
 }
 
-function exportHTML(){
+function buildCleanGitHubSource(){
 sCfg(true);
-const state={cfg,ports,revs};
-const dataScript=`const EMBEDDED_STATE = ${JSON.stringify(state)};`;
-$('app-data').textContent=dataScript;
-$('crm').style.display='none';
-const fullHtml='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-$('crm').style.display='block';
-const blob=new Blob([fullHtml],{type:'text/html;charset=utf-8'});
+const safeCfg={...cfg,ght:''};
+const state={cfg:safeCfg,ports,revs};
+const styles=document.querySelector('style').innerHTML;
+const logic=document.getElementById('app-logic').innerHTML;
+const clone=document.getElementById('sw').cloneNode(true);
+clone.querySelector('#tabs').innerHTML='';
+clone.querySelector('#clist').innerHTML='';
+clone.querySelector('#bd').innerHTML='';
+clone.querySelector('#plist').innerHTML='';
+clone.querySelector('#rlist').innerHTML='';
+const crmClone=document.getElementById('crm').cloneNode(true);
+crmClone.style.display='none';
+crmClone.querySelector('#lbox').innerHTML='';
+crmClone.querySelector('#cpbox').innerHTML='';
+crmClone.querySelector('#crbox').innerHTML='';
+crmClone.querySelector('#aprices').innerHTML='';
+
+return `<!DOCTYPE html>\n<html lang="ru">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1.0">\n<title>${cfg.comp} — Ремонт под ключ</title>\n<style>${styles}</style>\n</head>\n<body>\n${clone.outerHTML}\n${crmClone.outerHTML}\n<div id="print-area"></div>\n<script id="app-data">const EMBEDDED_STATE = ${JSON.stringify(state)};<\/script>\n<script id="app-logic">${logic}<\/script>\n</body>\n</html>`;
+}
+
+function exportGitHubHTML(){
+const html=buildCleanGitHubSource();
+const blob=new Blob([html],{type:'text/html;charset=utf-8'});
 const a=document.createElement('a');
 a.href=URL.createObjectURL(blob);
 a.download='index.html';
 a.click();
-alert('Готовый файл index.html со всеми вашими ценами и фото скачан! Просто загрузите его на Netlify.');
+alert('Чистый файл index.html для GitHub скачан!');
+}
+
+async function pushToGitHub(){
+sCfg(true);
+const repo=cfg.ghr,token=cfg.ght;
+if(!repo||!token)return alert('Укажите репозиторий (MEGAPOLIS-sit/megapolis) и GitHub Token в полях выше.');
+const html=buildCleanGitHubSource();
+const api=['https:/','github.com','repos',repo,'contents','index.html'].join('/');
+try{
+const getRes=await fetch(api,{headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'}});
+const fileData=getRes.ok?await getRes.json():{};
+const b64=btoa(unescape(encodeURIComponent(html)));
+const putRes=await fetch(api,{
+method:'PUT',
+headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
+body:JSON.stringify({message:'Обновление сайта через CRM',content:b64,sha:fileData.sha})
+});
+if(putRes.ok){
+alert('Готово! Сайт автоматически обновлен на GitHub. Изменения появятся по ссылке через 1 минуту.');
+}else{
+const err=await putRes.json();
+alert('Ошибка GitHub: '+(err.message||'проверьте токен и название репозитория'));
+}
+}catch(e){alert('Ошибка соединения с GitHub.');}
 }
 
 async function tTG(){sCfg(true);const r=await sendTG(`✅ Тест от <b>${cfg.comp}</b>: уведомления работают!`);alert(r.ok?'Успешно отправлено в Telegram-канал!':'Ошибка Telegram: '+r.desc);}
@@ -487,6 +572,5 @@ function cpAv(){sCfg(true);navigator.clipboard.writeText(`🔨 ${cfg.comp} — �
 
 init();rPorts();rRev('all');
 </script>
-
-
-</body></html>
+</body>
+</html>
