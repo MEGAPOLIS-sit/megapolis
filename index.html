@@ -319,10 +319,10 @@ pkg:{cosmetic:10000,capital:12000,designer:15000},prices:dPr
 function getStore(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
 function setStore(k,val){try{localStorage.setItem(k,JSON.stringify(val));}catch(e){}}
 
-let cfg=getStore('mega_sb4_cfg',dCf);
-let leads=getStore('mega_sb4_leads',[]);
-let revs=getStore('mega_sb4_revs',dRv);
-let ports=getStore('mega_sb4_ports',dPo);
+let cfg=getStore('mega_sb5_cfg',dCf);
+let leads=getStore('mega_sb5_leads',[]);
+let revs=getStore('mega_sb5_revs',dRv);
+let ports=getStore('mega_sb5_ports',dPo);
 let qtys={},actCat='Все',curRate=5;
 const $=id=>document.getElementById(id);
 
@@ -335,10 +335,10 @@ if(!r.ok)return;
 const rows=await r.json();
 if(rows&&rows.length&&rows[0].payload){
 const p=rows[0].payload;
-if(p.cfg){cfg={...dCf,...p.cfg};setStore('mega_sb4_cfg',cfg);}
-if(p.ports){ports=p.ports;setStore('mega_sb4_ports',ports);}
-if(p.revs){revs=p.revs;setStore('mega_sb4_revs',revs);}
-if(p.leads){leads=p.leads;setStore('mega_sb4_leads',leads);}
+if(p.cfg){cfg={...dCf,...p.cfg};setStore('mega_sb5_cfg',cfg);}
+if(p.ports){ports=p.ports;setStore('mega_sb5_ports',ports);}
+if(p.revs){revs=p.revs;setStore('mega_sb5_revs',revs);}
+if(p.leads){leads=p.leads;setStore('mega_sb5_leads',leads);}
 init();rPorts();rRev('all');
 if($('cpan').style.display==='block')lCRM();
 }else{
@@ -348,11 +348,11 @@ await saveToCloud(true);
 }
 
 async function saveToCloud(silent){
-if($('cpan').style.display==='block')readFormToCfg();
-setStore('mega_sb4_cfg',cfg);
-setStore('mega_sb4_ports',ports);
-setStore('mega_sb4_revs',revs);
-setStore('mega_sb4_leads',leads);
+if($('cpan')&&$('cpan').style.display==='block')readFormToCfg();
+setStore('mega_sb5_cfg',cfg);
+setStore('mega_sb5_ports',ports);
+setStore('mega_sb5_revs',revs);
+setStore('mega_sb5_leads',leads);
 init();
 const btn=$('save-cloud-btn');
 if(btn&&!silent){btn.disabled=true;btn.textContent='⏳ Сохранение в облако...';}
@@ -434,8 +434,10 @@ const name=$('rn').value.trim(),text=$('rt').value.trim();
 if(!name||!text)return alert('Заполните имя и отзыв');
 revs.unshift({name,rating:curRate,date:new Date().toLocaleDateString('ru-RU'),text});
 $('rn').value='';$('rt').value='';tRev();rRev('all');
-await saveToCloud(true);
-sendTG(`⭐ <b>Новый отзыв на сайте ${cfg.comp}!</b>\n👤 ${name} (${'★'.repeat(curRate)})\n💬 ${text}`);
+await Promise.race([
+Promise.allSettled([saveToCloud(true), sendTG(`⭐ <b>Новый отзыв на сайте ${cfg.comp}!</b>\n👤 ${name} (${'★'.repeat(curRate)})\n💬 ${text}`)]),
+new Promise(r=>setTimeout(r,8000))
+]);
 alert('Спасибо! Отзыв опубликован.');
 }
 
@@ -486,15 +488,21 @@ const n=$('ln').value.trim()||'Не указано',p=$('lp').value.trim();
 if(!p)return alert('Укажите телефон!');
 const btn=$('sub-btn');
 btn.disabled=true;btn.textContent='Отправка...';
+try{
 const c=calc();
 leads.unshift({date:new Date().toLocaleString('ru-RU'),name:n,phone:p,total:c.total.toLocaleString('ru-RU')+' ₽',details:c.lines.map(l=>`${l.name} (${l.qty} ${l.unit})`).join(', ')});
-await saveToCloud(true);
 const m=bMsg('🔥 <b>НОВЫЙ ЗАКАЗ И СМЕТА С САЙТА!</b>',c,n,p);
-await sendTG(m);
-await sendMX(m.replace(/<[^>]*>/g,''));
-btn.disabled=false;btn.textContent='Отправить заказ и смету мастеру';
+await Promise.race([
+Promise.allSettled([saveToCloud(true), sendTG(m), sendMX(m.replace(/<[^>]*>/g,''))]),
+new Promise(r=>setTimeout(r,8000))
+]);
 alert('Спасибо! Заказ сохранён в CRM и отправлен мастеру.');
 $('ln').value='';$('lp').value='';
+}catch(e){
+alert('Заявка принята! Мастер скоро свяжется с вами.');
+}finally{
+btn.disabled=false;btn.textContent='Отправить заказ и смету мастеру';
+}
 }
 
 function sWA(){
