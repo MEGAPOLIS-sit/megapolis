@@ -319,26 +319,26 @@ pkg:{cosmetic:10000,capital:12000,designer:15000},prices:dPr
 function getStore(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
 function setStore(k,val){try{localStorage.setItem(k,JSON.stringify(val));}catch(e){}}
 
-let cfg=getStore('mega_sb3_cfg',dCf);
-let leads=getStore('mega_sb3_leads',[]);
-let revs=getStore('mega_sb3_revs',dRv);
-let ports=getStore('mega_sb3_ports',dPo);
+let cfg=getStore('mega_sb4_cfg',dCf);
+let leads=getStore('mega_sb4_leads',[]);
+let revs=getStore('mega_sb4_revs',dRv);
+let ports=getStore('mega_sb4_ports',dPo);
 let qtys={},actCat='Все',curRate=5;
 const $=id=>document.getElementById(id);
 
 async function loadFromCloud(){
 try{
 const r=await fetch(`${SB_URL}/rest/v1/site_data?id=eq.main&select=payload`,{
-headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+headers:{'apikey':SB_KEY}
 });
 if(!r.ok)return;
 const rows=await r.json();
 if(rows&&rows.length&&rows[0].payload){
 const p=rows[0].payload;
-if(p.cfg){cfg={...dCf,...p.cfg};setStore('mega_sb3_cfg',cfg);}
-if(p.ports){ports=p.ports;setStore('mega_sb3_ports',ports);}
-if(p.revs){revs=p.revs;setStore('mega_sb3_revs',revs);}
-if(p.leads){leads=p.leads;setStore('mega_sb3_leads',leads);}
+if(p.cfg){cfg={...dCf,...p.cfg};setStore('mega_sb4_cfg',cfg);}
+if(p.ports){ports=p.ports;setStore('mega_sb4_ports',ports);}
+if(p.revs){revs=p.revs;setStore('mega_sb4_revs',revs);}
+if(p.leads){leads=p.leads;setStore('mega_sb4_leads',leads);}
 init();rPorts();rRev('all');
 if($('cpan').style.display==='block')lCRM();
 }else{
@@ -349,10 +349,10 @@ await saveToCloud(true);
 
 async function saveToCloud(silent){
 if($('cpan').style.display==='block')readFormToCfg();
-setStore('mega_sb3_cfg',cfg);
-setStore('mega_sb3_ports',ports);
-setStore('mega_sb3_revs',revs);
-setStore('mega_sb3_leads',leads);
+setStore('mega_sb4_cfg',cfg);
+setStore('mega_sb4_ports',ports);
+setStore('mega_sb4_revs',revs);
+setStore('mega_sb4_leads',leads);
 init();
 const btn=$('save-cloud-btn');
 if(btn&&!silent){btn.disabled=true;btn.textContent='⏳ Сохранение в облако...';}
@@ -361,7 +361,6 @@ const r=await fetch(`${SB_URL}/rest/v1/site_data`,{
 method:'POST',
 headers:{
 'apikey':SB_KEY,
-'Authorization':'Bearer '+SB_KEY,
 'Content-Type':'application/json',
 'Prefer':'resolution=merge-duplicates'
 },
@@ -371,7 +370,8 @@ if(btn&&!silent){btn.disabled=false;btn.textContent='☁️ Сохранить �
 if(r.ok){
 if(!silent)alert('✅ Готово! Изменения сохранены в облаке и сразу доступны всем клиентам на сайте.');
 }else{
-if(!silent)alert('Ошибка облака ('+r.status+').');
+const txt=await r.text();
+if(!silent)alert('Ошибка облака ('+r.status+'): '+txt);
 }
 }catch(e){
 if(btn&&!silent){btn.disabled=false;btn.textContent='☁️ Сохранить и опубликовать для всех (Облако)';}
