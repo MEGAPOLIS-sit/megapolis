@@ -312,7 +312,7 @@ pkg:{cosmetic:10000,capital:12000,designer:15000},prices:dPr
 function getStore(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
 function setStore(k,val){try{localStorage.setItem(k,JSON.stringify(val));}catch(e){}}
 
-let cfg=getStore('mega_sec4_cfg',dCf);
+let cfg=getStore('mega_sec5_cfg',dCf);
 let leads=[];
 let revs=[];
 let ports=[];
@@ -331,17 +331,13 @@ return await r.json();
 
 async function loadFromCloud(){
 try{
-const r=await fetch(SB_URL+'/rest/v1/site_data?id=eq.main&select=payload',{
-headers:{'apikey':SB_KEY}
-});
-if(!r.ok)return;
-const rows=await r.json();
-if(rows&&rows.length&&rows[0].payload){
-const p=rows[0].payload;
+const res=await callEdge({action:'get_public'});
+if(res&&res.ok&&res.payload){
+const p=res.payload;
 if(p.cfg){
 cfg={...dCf,...p.cfg};
 if(!cfg.avito||cfg.avito==='https://avito.ru'||cfg.avito==='https://avito.ru')cfg.avito=AVITO_DEF;
-setStore('mega_sec4_cfg',cfg);
+setStore('mega_sec5_cfg',cfg);
 }
 ports=Array.isArray(p.ports)?p.ports:[];
 revs=Array.isArray(p.revs)?p.revs:[];
@@ -354,7 +350,7 @@ if($('cpan')&&$('cpan').style.display==='block')lCRM();
 async function saveToCloud(silent){
 if(!sessionPin)return alert('Ошибка сессии. Войдите в CRM заново.');
 if($('cpan')&&$('cpan').style.display==='block')readFormToCfg();
-setStore('mega_sec4_cfg',cfg);
+setStore('mega_sec5_cfg',cfg);
 init();
 const btn=$('save-cloud-btn');
 if(btn&&!silent){btn.disabled=true;btn.textContent='⏳ Сохранение...';}
