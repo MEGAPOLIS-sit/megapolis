@@ -86,7 +86,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div class="c nav">
 <div class="logo" id="u-comp">MEGAPOLIS</div>
 <div class="hr">
-<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" rel="noopener noreferrer" class="av" id="u-av1">🔵 Мы на Авито</a>
+<a href="https://avito.ru" target="_blank" rel="noopener noreferrer" class="av" id="u-av1">🔵 Мы на Авито</a>
 <div>
 <a href="tel:+79824144627" class="hp" id="u-ph">+7 (982) 414 46 27</a>
 <span class="hc" id="u-ct">г. Тюмень, р-н Центральный</span>
@@ -100,7 +100,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <h1>Ремонт квартир и домов под ключ в Тюмени</h1>
 <p>Фиксированная смета без скрытых доплат, официальный договор, соблюдение сроков и фотоотчеты с объекта.</p>
 <a href="#calc" class="btn">Рассчитать смету онлайн</a>
-<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" rel="noopener noreferrer" id="u-av2" class="btn btn-o">Отзывы и профиль на Авито</a>
+<a href="https://avito.ru" target="_blank" rel="noopener noreferrer" id="u-av2" class="btn btn-o">Отзывы и профиль на Авито</a>
 </div>
 </section>
 
@@ -177,7 +177,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <p><strong id="f-comp">MEGAPOLIS</strong> — Ремонт и отделка под ключ (<span id="f-ct">г. Тюмень, р-н Центральный</span>)</p>
 <p style="margin-top:6px">Телефон: <span id="f-ph">+7 (982) 414 46 27</span> <span id="f-req" style="display:block;font-size:12px;margin-top:4px;color:#64748b"></span></p>
 <div class="fl">
-<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" rel="noopener noreferrer" class="cb-btn" id="u-av3" style="border-color:#0284c7;color:#38bdf8">🔵 Наш профиль на Авито</a>
+<a href="https://avito.ru" target="_blank" rel="noopener noreferrer" class="cb-btn" id="u-av3" style="border-color:#0284c7;color:#38bdf8">🔵 Наш профиль на Авито</a>
 <button type="button" class="cb-btn" onclick="oCRM()">⚙️ Вход в CRM и Прайс</button>
 </div>
 </div>
@@ -246,9 +246,10 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div id="print-area"></div>
 
 <script>
-const SB_URL=['https:/','aqkjeyedgtdrqdrazvps.supabase.co'].join('/');
+const SB_HOST='aqkjeyedgtdrqdrazvps'+'.supabase.co';
+const SB_URL='https://'+SB_HOST;
 const SB_KEY='sb_publishable_ZO2HmOLWiAROByvHZATlRw_U3RoREkX';
-const AVITO_DEF='https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile';
+const AVITO_DEF='https://avito.ru';
 
 const dPr=[
 {id:1,cat:"Ремонт комнат",name:"Ремонт ванной комнаты",unit:"м²",price:2000},
@@ -311,16 +312,16 @@ pkg:{cosmetic:10000,capital:12000,designer:15000},prices:dPr
 function getStore(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
 function setStore(k,val){try{localStorage.setItem(k,JSON.stringify(val));}catch(e){}}
 
-let cfg=getStore('mega_sec3_cfg',dCf);
+let cfg=getStore('mega_sec4_cfg',dCf);
 let leads=[];
-let revs=getStore('mega_sec3_revs',[]);
-let ports=getStore('mega_sec3_ports',[]);
+let revs=[];
+let ports=[];
 let sessionPin='';
 let qtys={},actCat='Все',curRate=5;
 const $=id=>document.getElementById(id);
 
 async function callEdge(body){
-const r=await fetch(`${SB_URL}/functions/v1/tg-notify`,{
+const r=await fetch(SB_URL+'/functions/v1/tg-notify',{
 method:'POST',
 headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},
 body:JSON.stringify(body)
@@ -330,7 +331,7 @@ return await r.json();
 
 async function loadFromCloud(){
 try{
-const r=await fetch(`${SB_URL}/rest/v1/site_data?id=eq.main&select=payload`,{
+const r=await fetch(SB_URL+'/rest/v1/site_data?id=eq.main&select=payload',{
 headers:{'apikey':SB_KEY}
 });
 if(!r.ok)return;
@@ -339,12 +340,13 @@ if(rows&&rows.length&&rows[0].payload){
 const p=rows[0].payload;
 if(p.cfg){
 cfg={...dCf,...p.cfg};
-if(!cfg.avito||cfg.avito==='https://avito.ru'||cfg.avito==='https://www.avito.ru')cfg.avito=AVITO_DEF;
-setStore('mega_sec3_cfg',cfg);
+if(!cfg.avito||cfg.avito==='https://avito.ru'||cfg.avito==='https://avito.ru')cfg.avito=AVITO_DEF;
+setStore('mega_sec4_cfg',cfg);
 }
-if(Array.isArray(p.ports)){ports=p.ports;setStore('mega_sec3_ports',ports);}
-if(Array.isArray(p.revs)){revs=p.revs;setStore('mega_sec3_revs',revs);}
+ports=Array.isArray(p.ports)?p.ports:[];
+revs=Array.isArray(p.revs)?p.revs:[];
 init();rPorts();rRev('all');
+if($('cpan')&&$('cpan').style.display==='block')lCRM();
 }
 }catch(e){}
 }
@@ -352,9 +354,7 @@ init();rPorts();rRev('all');
 async function saveToCloud(silent){
 if(!sessionPin)return alert('Ошибка сессии. Войдите в CRM заново.');
 if($('cpan')&&$('cpan').style.display==='block')readFormToCfg();
-setStore('mega_sec3_cfg',cfg);
-setStore('mega_sec3_ports',ports);
-setStore('mega_sec3_revs',revs);
+setStore('mega_sec4_cfg',cfg);
 init();
 const btn=$('save-cloud-btn');
 if(btn&&!silent){btn.disabled=true;btn.textContent='⏳ Сохранение...';}
@@ -447,7 +447,6 @@ callEdge({action:'review',review,text:`⭐ <b>Новый отзыв на сай�
 new Promise(r=>setTimeout(r,8000))
 ]);
 revs.unshift(review);
-setStore('mega_sec3_revs',revs);
 $('rn').value='';$('rt').value='';tRev();rRev('all');
 alert('Спасибо! Ваш отзыв опубликован.');
 }catch(e){
