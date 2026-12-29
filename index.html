@@ -246,10 +246,9 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div id="print-area"></div>
 
 <script>
-const SB_HOST='aqkjeyedgtdrqdrazvps'+'.supabase.co';
-const SB_URL='https://'+SB_HOST;
+const SB_URL=['https:/','aqkjeyedgtdrqdrazvps.supabase.co'].join('/');
 const SB_KEY='sb_publishable_ZO2HmOLWiAROByvHZATlRw_U3RoREkX';
-const AVITO_DEF='https://avito.ru';
+const AVITO_DEF=['https:/','www.avito.ru','user','3d8c39a80796cde548d65e301312ff65','profile'].join('/');
 
 const dPr=[
 {id:1,cat:"Ремонт комнат",name:"Ремонт ванной комнаты",unit:"м²",price:2000},
@@ -309,10 +308,7 @@ avito:AVITO_DEF,
 pkg:{cosmetic:10000,capital:12000,designer:15000},prices:dPr
 };
 
-function getStore(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
-function setStore(k,val){try{localStorage.setItem(k,JSON.stringify(val));}catch(e){}}
-
-let cfg=getStore('mega_sec5_cfg',dCf);
+let cfg={...dCf};
 let leads=[];
 let revs=[];
 let ports=[];
@@ -336,8 +332,7 @@ if(res&&res.ok&&res.payload){
 const p=res.payload;
 if(p.cfg){
 cfg={...dCf,...p.cfg};
-if(!cfg.avito||cfg.avito==='https://avito.ru'||cfg.avito==='https://avito.ru')cfg.avito=AVITO_DEF;
-setStore('mega_sec5_cfg',cfg);
+if(!cfg.avito||cfg.avito.length<25)cfg.avito=AVITO_DEF;
 }
 ports=Array.isArray(p.ports)?p.ports:[];
 revs=Array.isArray(p.revs)?p.revs:[];
@@ -350,7 +345,6 @@ if($('cpan')&&$('cpan').style.display==='block')lCRM();
 async function saveToCloud(silent){
 if(!sessionPin)return alert('Ошибка сессии. Войдите в CRM заново.');
 if($('cpan')&&$('cpan').style.display==='block')readFormToCfg();
-setStore('mega_sec5_cfg',cfg);
 init();
 const btn=$('save-cloud-btn');
 if(btn&&!silent){btn.disabled=true;btn.textContent='⏳ Сохранение...';}
@@ -363,9 +357,9 @@ leads
 });
 if(btn&&!silent){btn.disabled=false;btn.textContent='☁️ Сохранить и опубликовать для всех';}
 if(res.ok){
-if(!silent)alert('✅ Сохранено и опубликовано для всех клиентов!');
+if(!silent)alert('✅ Сохранено в облако Supabase и сразу видно на всех телефонах!');
 }else{
-if(!silent)alert('Ошибка доступа: '+(res.error||'Неверный пин-код'));
+if(!silent)alert('Ошибка сервера: '+(res.error||res.description||'Неверный пин-код'));
 }
 }catch(e){
 if(btn&&!silent){btn.disabled=false;btn.textContent='☁️ Сохранить и опубликовать для всех';}
@@ -438,15 +432,16 @@ const btn=$('rev-btn');
 btn.disabled=true;btn.textContent='Публикация...';
 const review={name,rating:curRate,date:new Date().toLocaleDateString('ru-RU'),text};
 try{
-await Promise.race([
-callEdge({action:'review',review,text:`⭐ <b>Новый отзыв на сайте ${cfg.comp}!</b>\n👤 ${name} (${'★'.repeat(curRate)})\n💬 ${text}`}),
-new Promise(r=>setTimeout(r,8000))
-]);
+const res=await callEdge({action:'review',review,text:`⭐ <b>Новый отзыв на сайте ${cfg.comp}!</b>\n👤 ${name} (${'★'.repeat(curRate)})\n💬 ${text}`});
+if(res&&res.ok!==false){
 revs.unshift(review);
 $('rn').value='';$('rt').value='';tRev();rRev('all');
-alert('Спасибо! Ваш отзыв опубликован.');
+alert('Спасибо! Ваш отзыв сохранен в облаке и опубликован.');
+}else{
+alert('Ошибка публикации: '+(res?.description||res?.error||'попробуйте позже'));
+}
 }catch(e){
-alert('Не удалось отправить отзыв, попробуйте позже.');
+alert('Нет связи с сервером: '+e.message);
 }finally{
 btn.disabled=false;btn.textContent='Опубликовать';
 }
