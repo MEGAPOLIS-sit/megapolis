@@ -308,17 +308,21 @@ avito:AVITO_DEF,
 pkg:{cosmetic:10000,capital:12000,designer:15000},prices:dPr
 };
 
-let cfg={...dCf};
+function getStore(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function setStore(k,val){try{localStorage.setItem(k,JSON.stringify(val));}catch(e){}}
+
+let cfg=getStore('mega_sec6_cfg',dCf);
 let leads=[];
-let revs=[];
-let ports=[];
+let revs=getStore('mega_sec6_revs',[]);
+let ports=getStore('mega_sec6_ports',[]);
 let sessionPin='';
 let qtys={},actCat='Все',curRate=5;
 const $=id=>document.getElementById(id);
 
 async function callEdge(body){
-const r=await fetch(SB_URL+'/functions/v1/tg-notify',{
+const r=await fetch(SB_URL+'/functions/v1/tg-notify?t='+Date.now(),{
 method:'POST',
+cache:'no-store',
 headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},
 body:JSON.stringify(body)
 });
@@ -333,9 +337,10 @@ const p=res.payload;
 if(p.cfg){
 cfg={...dCf,...p.cfg};
 if(!cfg.avito||cfg.avito.length<25)cfg.avito=AVITO_DEF;
+setStore('mega_sec6_cfg',cfg);
 }
-ports=Array.isArray(p.ports)?p.ports:[];
-revs=Array.isArray(p.revs)?p.revs:[];
+if(Array.isArray(p.ports)){ports=p.ports;setStore('mega_sec6_ports',ports);}
+if(Array.isArray(p.revs)){revs=p.revs;setStore('mega_sec6_revs',revs);}
 init();rPorts();rRev('all');
 if($('cpan')&&$('cpan').style.display==='block')lCRM();
 }
@@ -345,6 +350,9 @@ if($('cpan')&&$('cpan').style.display==='block')lCRM();
 async function saveToCloud(silent){
 if(!sessionPin)return alert('Ошибка сессии. Войдите в CRM заново.');
 if($('cpan')&&$('cpan').style.display==='block')readFormToCfg();
+setStore('mega_sec6_cfg',cfg);
+setStore('mega_sec6_ports',ports);
+setStore('mega_sec6_revs',revs);
 init();
 const btn=$('save-cloud-btn');
 if(btn&&!silent){btn.disabled=true;btn.textContent='⏳ Сохранение...';}
@@ -434,7 +442,8 @@ const review={name,rating:curRate,date:new Date().toLocaleDateString('ru-RU'),te
 try{
 const res=await callEdge({action:'review',review,text:`⭐ <b>Новый отзыв на сайте ${cfg.comp}!</b>\n👤 ${name} (${'★'.repeat(curRate)})\n💬 ${text}`});
 if(res&&res.ok!==false){
-revs.unshift(review);
+revs=Array.isArray(res.revs)?res.revs:[review,...revs];
+setStore('mega_sec6_revs',revs);
 $('rn').value='';$('rt').value='';tRev();rRev('all');
 alert('Спасибо! Ваш отзыв сохранен в облаке и опубликован.');
 }else{
