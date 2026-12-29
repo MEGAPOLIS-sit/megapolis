@@ -86,7 +86,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <div class="c nav">
 <div class="logo" id="u-comp">MEGAPOLIS</div>
 <div class="hr">
-<a href="https://avito.ru" target="_blank" class="av" id="u-av1">🔵 Мы на Авито</a>
+<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" rel="noopener noreferrer" class="av" id="u-av1">🔵 Мы на Авито</a>
 <div>
 <a href="tel:+79824144627" class="hp" id="u-ph">+7 (982) 414 46 27</a>
 <span class="hc" id="u-ct">г. Тюмень, р-н Центральный</span>
@@ -100,7 +100,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <h1>Ремонт квартир и домов под ключ в Тюмени</h1>
 <p>Фиксированная смета без скрытых доплат, официальный договор, соблюдение сроков и фотоотчеты с объекта.</p>
 <a href="#calc" class="btn">Рассчитать смету онлайн</a>
-<a href="https://avito.ru" target="_blank" id="u-av2" class="btn btn-o">Отзывы и профиль на Авито</a>
+<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" rel="noopener noreferrer" id="u-av2" class="btn btn-o">Отзывы и профиль на Авито</a>
 </div>
 </section>
 
@@ -177,7 +177,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <p><strong id="f-comp">MEGAPOLIS</strong> — Ремонт и отделка под ключ (<span id="f-ct">г. Тюмень, р-н Центральный</span>)</p>
 <p style="margin-top:6px">Телефон: <span id="f-ph">+7 (982) 414 46 27</span> <span id="f-req" style="display:block;font-size:12px;margin-top:4px;color:#64748b"></span></p>
 <div class="fl">
-<a href="https://avito.ru" target="_blank" class="cb-btn" id="u-av3" style="border-color:#0284c7;color:#38bdf8">🔵 Наш профиль на Авито</a>
+<a href="https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile" target="_blank" rel="noopener noreferrer" class="cb-btn" id="u-av3" style="border-color:#0284c7;color:#38bdf8">🔵 Наш профиль на Авито</a>
 <button type="button" class="cb-btn" onclick="oCRM()">⚙️ Вход в CRM и Прайс</button>
 </div>
 </div>
@@ -248,6 +248,7 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <script>
 const SB_URL=['https:/','aqkjeyedgtdrqdrazvps.supabase.co'].join('/');
 const SB_KEY='sb_publishable_ZO2HmOLWiAROByvHZATlRw_U3RoREkX';
+const AVITO_DEF='https://www.avito.ru/user/3d8c39a80796cde548d65e301312ff65/profile';
 
 const dPr=[
 {id:1,cat:"Ремонт комнат",name:"Ремонт ванной комнаты",unit:"м²",price:2000},
@@ -303,17 +304,17 @@ const dPr=[
 ];
 const dCf={
 comp:"MEGAPOLIS",city:"г. Тюмень, р-н Центральный",phone:"+7 (982) 414 46 27",mast:"Мгер",req:"",
-avito:"https://avito.ru",
+avito:AVITO_DEF,
 pkg:{cosmetic:10000,capital:12000,designer:15000},prices:dPr
 };
 
 function getStore(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
 function setStore(k,val){try{localStorage.setItem(k,JSON.stringify(val));}catch(e){}}
 
-let cfg=getStore('mega_sec2_cfg',dCf);
+let cfg=getStore('mega_sec3_cfg',dCf);
 let leads=[];
-let revs=getStore('mega_sec2_revs',[]);
-let ports=getStore('mega_sec2_ports',[]);
+let revs=getStore('mega_sec3_revs',[]);
+let ports=getStore('mega_sec3_ports',[]);
 let sessionPin='';
 let qtys={},actCat='Все',curRate=5;
 const $=id=>document.getElementById(id);
@@ -336,9 +337,13 @@ if(!r.ok)return;
 const rows=await r.json();
 if(rows&&rows.length&&rows[0].payload){
 const p=rows[0].payload;
-if(p.cfg){cfg={...dCf,...p.cfg};setStore('mega_sec2_cfg',cfg);}
-if(Array.isArray(p.ports)){ports=p.ports;setStore('mega_sec2_ports',ports);}
-if(Array.isArray(p.revs)){revs=p.revs;setStore('mega_sec2_revs',revs);}
+if(p.cfg){
+cfg={...dCf,...p.cfg};
+if(!cfg.avito||cfg.avito==='https://avito.ru'||cfg.avito==='https://www.avito.ru')cfg.avito=AVITO_DEF;
+setStore('mega_sec3_cfg',cfg);
+}
+if(Array.isArray(p.ports)){ports=p.ports;setStore('mega_sec3_ports',ports);}
+if(Array.isArray(p.revs)){revs=p.revs;setStore('mega_sec3_revs',revs);}
 init();rPorts();rRev('all');
 }
 }catch(e){}
@@ -347,9 +352,9 @@ init();rPorts();rRev('all');
 async function saveToCloud(silent){
 if(!sessionPin)return alert('Ошибка сессии. Войдите в CRM заново.');
 if($('cpan')&&$('cpan').style.display==='block')readFormToCfg();
-setStore('mega_sec2_cfg',cfg);
-setStore('mega_sec2_ports',ports);
-setStore('mega_sec2_revs',revs);
+setStore('mega_sec3_cfg',cfg);
+setStore('mega_sec3_ports',ports);
+setStore('mega_sec3_revs',revs);
 init();
 const btn=$('save-cloud-btn');
 if(btn&&!silent){btn.disabled=true;btn.textContent='⏳ Сохранение...';}
@@ -379,7 +384,8 @@ $('u-ph').textContent=$('f-ph').textContent=cfg.phone;
 $('u-ph').href='tel:'+cfg.phone.replace(/[^+\d]/g,'');
 $('u-ms').textContent=cfg.mast;
 $('f-req').textContent=cfg.req||'';
-['u-av1','u-av2','u-av3'].forEach(i=>{const e=$(i);if(cfg.avito){e.href=cfg.avito;e.style.display='inline-block';}else e.style.display='none';});
+const avUrl=cfg.avito||AVITO_DEF;
+['u-av1','u-av2','u-av3'].forEach(i=>{const e=$(i);e.href=avUrl;e.style.display='inline-block';});
 rTabs();rList();calc();
 }
 
@@ -441,7 +447,7 @@ callEdge({action:'review',review,text:`⭐ <b>Новый отзыв на сай�
 new Promise(r=>setTimeout(r,8000))
 ]);
 revs.unshift(review);
-setStore('mega_sec2_revs',revs);
+setStore('mega_sec3_revs',revs);
 $('rn').value='';$('rt').value='';tRev();rRev('all');
 alert('Спасибо! Ваш отзыв опубликован.');
 }catch(e){
@@ -572,7 +578,7 @@ cfg.prices.push({id:Date.now(),cat,name,unit,price});$('nin').value='';$('nip').
 
 function lCRM(){
 $('ccomp').value=cfg.comp;$('ccity').value=cfg.city;$('cphone').value=cfg.phone;$('cmast').value=cfg.mast;
-$('creq').value=cfg.req||'';$('cavito').value=cfg.avito||'';
+$('creq').value=cfg.req||'';$('cavito').value=cfg.avito||AVITO_DEF;
 $('ccos').value=cfg.pkg.cosmetic;$('ccap').value=cfg.pkg.capital;$('cdes').value=cfg.pkg.designer;
 $('lcnt').textContent=leads.length;
 $('lbox').innerHTML=leads.length?leads.map((l,i)=>`<div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>${l.name}</b> — <a href="tel:${l.phone}">${l.phone}</a> | <b>${l.total}</b><br><small style="color:var(--g)">${l.date} | ${l.details}</small></div><button type="button" class="btn btn-x btn-s" onclick="leads.splice(${i},1);lCRM();saveToCloud(true)">✕</button></div>`).join(''):'Заявок пока нет';
@@ -586,7 +592,7 @@ $('aprices').innerHTML=cfg.prices.map((p,i)=>`<div class="ar"><input class="fc" 
 
 function readFormToCfg(){
 cfg.comp=$('ccomp').value;cfg.city=$('ccity').value;cfg.phone=$('cphone').value;cfg.mast=$('cmast').value;
-cfg.req=$('creq').value.trim();cfg.avito=$('cavito').value.trim();
+cfg.req=$('creq').value.trim();cfg.avito=$('cavito').value.trim()||AVITO_DEF;
 cfg.pkg.cosmetic=parseInt($('ccos').value)||10000;cfg.pkg.capital=parseInt($('ccap').value)||12000;cfg.pkg.designer=parseInt($('cdes').value)||15000;
 }
 
@@ -597,7 +603,7 @@ alert(r.ok?'Успешно отправлено в Telegram-канал!':'Оши
 }catch(e){alert('Ошибка связи: '+e.message);}
 }
 
-function cpAv(){navigator.clipboard.writeText(`🔨 ${cfg.comp} — ремонт под ключ (${cfg.city}).\n✅ Калькулятор сметы: ${location.href}\n🔵 Авито: ${cfg.avito}\n📞 Мастер (${cfg.mast}): ${cfg.phone}`).then(()=>alert('Скопировано!'));}
+function cpAv(){navigator.clipboard.writeText(`🔨 ${cfg.comp} — ремонт под ключ (${cfg.city}).\n✅ Калькулятор сметы: ${location.href}\n🔵 Авито: ${cfg.avito||AVITO_DEF}\n📞 Мастер (${cfg.mast}): ${cfg.phone}`).then(()=>alert('Скопировано!'));}
 
 init();rPorts();rRev('all');loadFromCloud();
 </script>
