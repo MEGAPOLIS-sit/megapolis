@@ -26,7 +26,6 @@ header{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);position:sticky;top:0
 .btn-o{background:transparent;border:2px solid #fff;margin-left:8px}
 .btn-s{padding:6px 11px;font-size:13px}
 .btn-d{background:var(--d)}
-.btn-x{background:#ef4444}
 .btn-w{background:#22c55e}
 section{padding:46px 0}
 h2{font-size:26px;text-align:center;margin-bottom:26px}
@@ -60,19 +59,11 @@ h2{font-size:26px;text-align:center;margin-bottom:26px}
 footer{background:var(--d);color:#94a3b8;padding:30px 0;text-align:center}
 .fl{margin-top:10px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .cb-btn{background:none;border:1px solid #334155;color:#94a3b8;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;text-decoration:none}
-.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.8);z-index:1000;overflow-y:auto;padding:14px}
-.mi{background:#fff;max-width:780px;margin:14px auto;border-radius:14px;padding:22px;position:relative}
-.cx{position:absolute;top:14px;right:16px;font-size:24px;cursor:pointer;background:none;border:none}
-.cs{border-bottom:1px solid var(--b);padding-bottom:16px;margin-bottom:16px}
-.cs h3{margin-bottom:10px;font-size:16px}
-.ib{background:#f8fafc;padding:9px 11px;border-radius:8px;border:1px solid var(--b);margin-bottom:6px;font-size:13px}
-.ar{display:grid;grid-template-columns:1.1fr 2fr .7fr .9fr auto;gap:5px;margin-bottom:6px}
-@media(max-width:650px){.ar{grid-template-columns:1fr}}
 #print-area{display:none}
 @media print{
 @page{margin:12mm;size:A4 portrait}
 html,body{height:auto!important;margin:0!important;padding:0!important;background:#fff!important}
-#sw,#crm{display:none!important}
+#sw{display:none!important}
 #print-area{display:block!important;width:100%;font-size:12px;color:#000}
 #print-area h2{font-size:16px;text-align:left;margin-bottom:8px}
 #print-area table{width:100%;border-collapse:collapse;margin:8px 0;font-size:11px}
@@ -178,72 +169,9 @@ html,body{height:auto!important;margin:0!important;padding:0!important;backgroun
 <p style="margin-top:6px">Телефон: <span id="f-ph">+7 (982) 414 46 27</span> <span id="f-req" style="display:block;font-size:12px;margin-top:4px;color:#64748b"></span></p>
 <div class="fl">
 <a href="https://avito.ru" target="_blank" rel="noopener noreferrer" class="cb-btn" id="u-av3" style="border-color:#0284c7;color:#38bdf8">🔵 Наш профиль на Авито</a>
-<button type="button" class="cb-btn" onclick="oCRM()">⚙️ Вход в CRM и Прайс</button>
 </div>
 </div>
 </footer>
-</div>
-
-<div class="modal" id="crm">
-<div class="mi">
-<button type="button" class="cx" onclick="cCRM()">×</button>
-<div id="clog">
-<h2 style="margin-bottom:10px">Вход в CRM (2FA Telegram)</h2>
-<p style="font-size:13px;color:var(--g);text-align:center;margin-bottom:14px">Нажмите кнопку ниже — одноразовый 6-значный код придет в ваш закрытый Telegram-канал.</p>
-<button type="button" class="btn" id="req-code-btn" style="width:100%;margin-bottom:14px;background:#0284c7" onclick="reqCode()">📩 Получить одноразовый код в Telegram</button>
-<div class="fg"><label>Код из Telegram</label><input type="text" inputmode="numeric" id="pin" class="fc" placeholder="123456"></div>
-<button type="button" class="btn" id="login-btn" style="width:100%" onclick="chkPin()">Войти</button>
-</div>
-<div id="cpan" style="display:none">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-<h2 style="text-align:left;margin:0">Управление сайтом и CRM</h2>
-<span style="font-size:12px;padding:4px 8px;border-radius:6px;background:#dcfce7;color:#15803d;font-weight:600">🔒 Защита 2FA + XSS + 152-ФЗ</span>
-</div>
-
-<div class="cs"><h3>📋 Заказы и сметы (<span id="lcnt">0</span>)</h3><div id="lbox" style="max-height:190px;overflow-y:auto"></div></div>
-
-<div class="cs">
-<h3>📸 Портфолио (<span id="pcnt">0</span>)</h3>
-<div id="cpbox" style="max-height:150px;overflow-y:auto;margin-bottom:8px"></div>
-<div style="background:#f1f5f9;padding:10px;border-radius:8px">
-<div class="r2" style="margin-bottom:6px"><input type="text" id="npt" class="fc" placeholder="Объект (ЖК Айвазовский, 65 м²)"><input type="file" id="npf" accept="image/*" class="fc" style="padding:5px"></div>
-<input type="text" id="npd" class="fc" placeholder="Описание работ..." style="margin-bottom:6px">
-<button type="button" class="btn btn-s" onclick="addP()">+ Добавить реальное фото</button>
-</div>
-</div>
-
-<div class="cs"><h3>⭐ Отзывы и модерация (<span id="rcnt">0</span>)</h3><div id="crbox" style="max-height:170px;overflow-y:auto"></div></div>
-
-<div class="cs">
-<h3>⚡ Массовая загрузка прайса (Категория | Название | Ед. | Цена)</h3>
-<textarea id="btxt" rows="3" class="fc" placeholder="Стены | Штукатурка стен | м² | 650"></textarea>
-<div style="margin-top:6px;display:flex;gap:8px"><button type="button" class="btn btn-s" onclick="bImp(false)">+ Добавить</button><button type="button" class="btn btn-d btn-s" onclick="bImp(true)">🔄 Заменить всё</button></div>
-</div>
-
-<div class="cs">
-<h3>📑 Прайс-лист (<span id="prcnt">0</span>)</h3>
-<div id="aprices" style="max-height:210px;overflow-y:auto;margin-bottom:8px"></div>
-<div class="ar"><input type="text" id="nic" class="fc" value="Отделка"><input type="text" id="nin" class="fc" placeholder="Название"><input type="text" id="niu" class="fc" value="м²"><input type="number" id="nip" class="fc" placeholder="Цена"><button type="button" class="btn btn-s" onclick="addPr()">+</button></div>
-</div>
-
-<div class="cs">
-<h3>💰 Базовые пакеты (₽/м²)</h3>
-<div class="g3" style="gap:10px"><div class="fg"><label>Косметический</label><input type="number" id="ccos" class="fc"></div><div class="fg"><label>Капитальный</label><input type="number" id="ccap" class="fc"></div><div class="fg"><label>Дизайнерский</label><input type="number" id="cdes" class="fc"></div></div>
-</div>
-
-<div class="cs">
-<h3>🏢 Контакты, Реквизиты и Авито</h3>
-<div class="r2"><div class="fg"><label>Компания</label><input type="text" id="ccomp" class="fc"></div><div class="fg"><label>Город и район</label><input type="text" id="ccity" class="fc"></div></div>
-<div class="r2"><div class="fg"><label>Телефон</label><input type="text" id="cphone" class="fc"></div><div class="fg"><label>Мастер</label><input type="text" id="cmast" class="fc"></div></div>
-<div class="fg"><label>Реквизиты для сметы и акта (ИП / Самозанятый, ИНН)</label><input type="text" id="creq" class="fc" placeholder="Самозанятый Иванов И.И., ИНН 720000000000"></div>
-<div class="fg"><label>Ссылка на профиль Авито</label><input type="url" id="cavito" class="fc"></div>
-<button type="button" class="btn btn-s" style="background:#0284c7" onclick="tTG()">Проверить уведомления в Telegram</button>
-</div>
-
-<button type="button" class="btn" id="save-cloud-btn" style="width:100%;margin-bottom:8px;background:#0284c7" onclick="saveToCloud(false)">☁️ Сохранить и опубликовать для всех</button>
-<button type="button" class="btn" style="width:100%;background:var(--ok)" onclick="cpAv()">📋 Скопировать текст для Авито</button>
-</div>
-</div>
 </div>
 <div id="print-area"></div>
 
@@ -252,9 +180,15 @@ const SB_URL=['https:/','aqkjeyedgtdrqdrazvps.supabase.co'].join('/');
 const SB_KEY='sb_publishable_ZO2HmOLWiAROByvHZATlRw_U3RoREkX';
 const AVITO_DEF=['https:/','www.avito.ru','user','3d8c39a80796cde548d65e301312ff65','profile'].join('/');
 
-try{Object.keys(localStorage).forEach(k=>{if(/^mega_(sb|sec[1-6])_/.test(k))localStorage.removeItem(k);});}catch(e){}
+try{Object.keys(localStorage).forEach(function(k){if(/^mega_(sb|sec|v)/.test(k))localStorage.removeItem(k);});}catch(e){}
 
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function el(id){return document.getElementById(id);}
 
 const dPr=[
 {id:1,cat:"Ремонт комнат",name:"Ремонт ванной комнаты",unit:"м²",price:2000},
@@ -314,335 +248,189 @@ avito:AVITO_DEF,
 pkg:{cosmetic:10000,capital:12000,designer:15000},prices:dPr
 };
 
-function getStore(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
-function setStore(k,val){try{localStorage.setItem(k,JSON.stringify(val));}catch(e){}}
-
-let cfg=getStore('mega_v10_cfg',dCf);
-let leads=[];
-let revs=getStore('mega_v10_revs',[]);
-let ports=getStore('mega_v10_ports',[]);
-let sessionToken='';
+let cfg={...dCf};
+let revs=[];
+let ports=[];
 let qtys={},actCat='Все',curRate=5;
-const $=id=>document.getElementById(id);
 
 async function callEdge(body){
-const r=await fetch(SB_URL+'/functions/v1/tg-notify?t='+Date.now(),{
-method:'POST',
-cache:'no-store',
-headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},
-body:JSON.stringify(body)
-});
-return await r.json();
+  const r=await fetch(SB_URL+'/functions/v1/tg-notify?t='+Date.now(),{
+    method:'POST',
+    cache:'no-store',
+    headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},
+    body:JSON.stringify(body)
+  });
+  return await r.json();
 }
 
 async function loadFromCloud(){
-try{
-const res=await callEdge({action:'get_public'});
-if(res&&res.ok===true&&res.payload){
-const p=res.payload;
-if(p.cfg){
-cfg={...dCf,...p.cfg};
-if(!cfg.avito||cfg.avito.length<25)cfg.avito=AVITO_DEF;
-setStore('mega_v10_cfg',cfg);
-}
-if(Array.isArray(p.ports)){ports=p.ports;setStore('mega_v10_ports',ports);}
-if(Array.isArray(p.revs)){revs=p.revs;setStore('mega_v10_revs',revs);}
-init();rPorts();rRev('all');
-}
-}catch(e){}
-}
-
-async function saveToCloud(silent){
-if(!sessionToken)return alert('Ошибка сессии. Войдите в CRM заново.');
-if($('cpan')&&$('cpan').style.display==='block')readFormToCfg();
-setStore('mega_v10_cfg',cfg);
-setStore('mega_v10_ports',ports);
-const approvedRevs=revs.filter(r=>r.status!=='pending');
-setStore('mega_v10_revs',approvedRevs);
-init();rRev('all');
-const btn=$('save-cloud-btn');
-if(btn&&!silent){btn.disabled=true;btn.textContent='⏳ Сохранение...';}
-try{
-const res=await callEdge({
-action:'save_admin',
-token:sessionToken,
-publicPayload:{cfg,ports,revs},
-leads
-});
-if(btn&&!silent){btn.disabled=false;btn.textContent='☁️ Сохранить и опубликовать для всех';}
-if(res&&res.ok===true){
-if(!silent)alert('✅ Сохранено и опубликовано для всех клиентов!');
-}else{
-if(!silent)alert('Ошибка сервера: '+(res?.error||res?.description||'Сессия истекла'));
-}
-}catch(e){
-if(btn&&!silent){btn.disabled=false;btn.textContent='☁️ Сохранить и опубликовать для всех';}
-if(!silent)alert('Ошибка сети: '+e.message);
-}
+  try{
+    const res=await callEdge({action:'get_public'});
+    if(res&&res.ok===true&&res.payload){
+      const p=res.payload;
+      if(p.cfg){
+        cfg={...dCf,...p.cfg};
+        if(!cfg.avito||cfg.avito.length<25)cfg.avito=AVITO_DEF;
+      }
+      if(Array.isArray(p.ports))ports=p.ports;
+      if(Array.isArray(p.revs))revs=p.revs.filter(function(r){return r.status!=='pending';});
+      init();rPorts();rRev('all');
+    }
+  }catch(e){}
 }
 
 function init(){
-$('u-comp').textContent=$('f-comp').textContent=cfg.comp;
-$('u-ct').textContent=$('f-ct').textContent=cfg.city;
-$('u-ph').textContent=$('f-ph').textContent=cfg.phone;
-$('u-ph').href='tel:'+cfg.phone.replace(/[^+\d]/g,'');
-$('u-ms').textContent=cfg.mast;
-$('f-req').textContent=cfg.req||'';
-const avUrl=cfg.avito||AVITO_DEF;
-['u-av1','u-av2','u-av3'].forEach(i=>{const e=$(i);e.href=avUrl;e.style.display='inline-block';});
-rTabs();rList();calc();
+  el('u-comp').textContent=el('f-comp').textContent=cfg.comp;
+  el('u-ct').textContent=el('f-ct').textContent=cfg.city;
+  el('u-ph').textContent=el('f-ph').textContent=cfg.phone;
+  el('u-ph').href='tel:'+cfg.phone.replace(/[^+\d]/g,'');
+  el('u-ms').textContent=cfg.mast;
+  el('f-req').textContent=cfg.req||'';
+  const avUrl=cfg.avito||AVITO_DEF;
+  ['u-av1','u-av2','u-av3'].forEach(function(i){const e=el(i);e.href=avUrl;e.style.display='inline-block';});
+  rTabs();rList();calc();
 }
 
 function rTabs(){
-const c=['Все',...new Set(cfg.prices.map(i=>i.cat||'Отделка'))];
-$('tabs').innerHTML=c.map(x=>'<button type="button" class="tab '+(actCat===x?'active':'')+'" onclick="actCat=this.dataset.cat;rTabs();rList()" data-cat="'+esc(x)+'">'+esc(x)+'</button>').join('');
+  const c=['Все',...new Set(cfg.prices.map(function(i){return i.cat||'Отделка';}))];
+  el('tabs').innerHTML=c.map(function(x){
+    return '<button type="button" class="tab '+(actCat===x?'active':'')+'" onclick="actCat=this.dataset.cat;rTabs();rList()" data-cat="'+esc(x)+'">'+esc(x)+'</button>';
+  }).join('');
 }
 
 function rList(){
-const q=$('ps').value.toLowerCase();
-const l=cfg.prices.filter(i=>(actCat==='Все'||(i.cat||'Отделка')===actCat)&&i.name.toLowerCase().includes(q));
-$('clist').innerHTML=l.map(i=>{
-const v=qtys[i.id]||0;
-const prTxt=i.price===0?'Бесплатно':i.price.toLocaleString('ru-RU')+' ₽/'+esc(i.unit);
-return '<div class="pr" style="'+(v>0?'border-color:var(--p);background:#fff7ed':'')+'"><div style="flex:1"><div style="font-weight:600;font-size:13px">'+esc(i.name)+'</div><div style="font-size:11px;color:var(--g)">'+esc(i.cat)+' • '+prTxt+'</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="'+(v||'')+'" placeholder="0" class="qi" oninput="sQty('+Number(i.id)+',this.value)"><span style="font-size:11px;color:var(--g);width:32px">'+esc(i.unit)+'</span></div></div>';
-}).join('');
+  const q=el('ps').value.toLowerCase();
+  const l=cfg.prices.filter(function(i){return (actCat==='Все'||(i.cat||'Отделка')===actCat)&&i.name.toLowerCase().includes(q);});
+  el('clist').innerHTML=l.map(function(i){
+    const v=qtys[i.id]||0;
+    const prTxt=i.price===0?'Бесплатно':i.price.toLocaleString('ru-RU')+' ₽/'+esc(i.unit);
+    return '<div class="pr" style="'+(v>0?'border-color:var(--p);background:#fff7ed':'')+'"><div style="flex:1"><div style="font-weight:600;font-size:13px">'+esc(i.name)+'</div><div style="font-size:11px;color:var(--g)">'+esc(i.cat)+' • '+prTxt+'</div></div><div style="display:flex;align-items:center;gap:5px"><input type="number" min="0" value="'+(v||'')+'" placeholder="0" class="qi" oninput="sQty('+Number(i.id)+',this.value)"><span style="font-size:11px;color:var(--g);width:32px">'+esc(i.unit)+'</span></div></div>';
+  }).join('');
 }
 
 function sQty(id,v){const n=parseFloat(v);if(n>0)qtys[id]=n;else delete qtys[id];calc();}
-function rst(){qtys={};$('c-tp').value='none';rList();calc();}
+function rst(){qtys={};el('c-tp').value='none';rList();calc();}
 
 function calc(){
-const area=parseInt($('c-ar').value);
-$('av').textContent=area;
-const oe=$('c-obj'),mult=parseFloat(oe.value),objName=oe.options[oe.selectedIndex].text,tp=$('c-tp').value;
-$('aw').style.display=tp==='none'?'none':'block';
-let total=0,lines=[];
-if(tp!=='none'){
-const nm={cosmetic:'Косметический пакет',capital:'Капитальный пакет',designer:'Дизайнерский пакет'};
-const rate=Math.round((cfg.pkg[tp]||12000)*mult),cost=rate*area;
-total+=cost;lines.push({name:nm[tp],qty:area,unit:'м²',rate,cost});
-}
-cfg.prices.forEach(i=>{if(qtys[i.id]>0){const cost=Math.round(i.price*qtys[i.id]);total+=cost;lines.push({name:i.name,qty:qtys[i.id],unit:i.unit,rate:i.price,cost});}});
-$('tot').textContent=total.toLocaleString('ru-RU')+' ₽';
-$('bd').innerHTML=lines.length?lines.map(l=>'<div class="bl"><span>'+esc(l.name)+' ('+l.qty+' '+esc(l.unit)+')</span><strong>'+(l.cost===0?'Бесплатно':l.cost.toLocaleString('ru-RU')+' ₽')+'</strong></div>').join(''):'<span style="color:var(--g)">Выберите пакет или позиции...</span>';
-return {area,objName,total,lines};
+  const area=parseInt(el('c-ar').value);
+  el('av').textContent=area;
+  const oe=el('c-obj'),mult=parseFloat(oe.value),objName=oe.options[oe.selectedIndex].text,tp=el('c-tp').value;
+  el('aw').style.display=tp==='none'?'none':'block';
+  let total=0,lines=[];
+  if(tp!=='none'){
+    const nm={cosmetic:'Косметический пакет',capital:'Капитальный пакет',designer:'Дизайнерский пакет'};
+    const rate=Math.round((cfg.pkg[tp]||12000)*mult),cost=rate*area;
+    total+=cost;lines.push({name:nm[tp],qty:area,unit:'м²',rate,cost});
+  }
+  cfg.prices.forEach(function(i){
+    if(qtys[i.id]>0){
+      const cost=Math.round(i.price*qtys[i.id]);
+      total+=cost;
+      lines.push({name:i.name,qty:qtys[i.id],unit:i.unit,rate:i.price,cost});
+    }
+  });
+  el('tot').textContent=total.toLocaleString('ru-RU')+' ₽';
+  el('bd').innerHTML=lines.length?lines.map(function(l){
+    return '<div class="bl"><span>'+esc(l.name)+' ('+l.qty+' '+esc(l.unit)+')</span><strong>'+(l.cost===0?'Бесплатно':l.cost.toLocaleString('ru-RU')+' ₽')+'</strong></div>';
+  }).join(''):'<span style="color:var(--g)">Выберите пакет или позиции...</span>';
+  return {area,objName,total,lines};
 }
 
-['c-obj','c-tp','c-ar'].forEach(i=>$(i).addEventListener('input',calc));
+['c-obj','c-tp','c-ar'].forEach(function(i){el(i).addEventListener('input',calc);});
 
 function rPorts(){
-$('plist').innerHTML=ports.length
-?ports.map(p=>'<div class="card"><img src="'+esc(p.img)+'"><div class="cb"><div style="font-weight:700;font-size:16px;margin-bottom:5px">'+esc(p.title)+'</div><p style="font-size:13px;color:var(--g)">'+esc(p.desc)+'</p></div></div>').join('')
-:'<div class="empty">📸 Скоро здесь появятся фото наших выполненных объектов в Тюмени. Примеры работ также доступны в нашем профиле на Авито.</div>';
+  el('plist').innerHTML=ports.length
+  ?ports.map(function(p){
+    return '<div class="card"><img src="'+esc(p.img)+'"><div class="cb"><div style="font-weight:700;font-size:16px;margin-bottom:5px">'+esc(p.title)+'</div><p style="font-size:13px;color:var(--g)">'+esc(p.desc)+'</p></div></div>';
+  }).join('')
+  :'<div class="empty">📸 Скоро здесь появятся фото наших выполненных объектов в Тюмени. Примеры работ также доступны в нашем профиле на Авито.</div>';
 }
 
-function tRev(){const b=$('rform');b.style.display=b.style.display==='block'?'none':'block';}
-function sRat(r){curRate=r;document.querySelectorAll('#sbox .sb').forEach((b,i)=>b.classList.toggle('active',i<r));}
+function tRev(){const b=el('rform');b.style.display=b.style.display==='block'?'none':'block';}
+function sRat(r){curRate=r;document.querySelectorAll('#sbox .sb').forEach(function(b,i){b.classList.toggle('active',i<r);});}
 
 async function subRev(){
-const name=$('rn').value.trim(),text=$('rt').value.trim();
-if(!name||!text)return alert('Заполните имя и отзыв');
-const btn=$('rev-btn');
-btn.disabled=true;btn.textContent='Отправка...';
-const review={name,rating:curRate,date:new Date().toLocaleDateString('ru-RU'),text,status:'pending'};
-try{
-const res=await callEdge({
-action:'review',
-review,
-text:'⭐ <b>Новый отзыв на сайте '+esc(cfg.comp)+' (ожидает модерации)!</b>\n👤 '+esc(name)+' ('+'★'.repeat(curRate)+')\n💬 '+esc(text)
-});
-if(res&&res.ok===true){
-$('rn').value='';$('rt').value='';tRev();
-alert('Спасибо! Ваш отзыв отправлен на проверку и появится на сайте после модерации.');
-}else{
-alert('Ошибка отправки: '+(res?.description||res?.error||'попробуйте позже'));
-}
-}catch(e){
-alert('Нет связи с сервером: '+e.message);
-}finally{
-btn.disabled=false;btn.textContent='Отправить на модерацию';
-}
+  const name=el('rn').value.trim(),text=el('rt').value.trim();
+  if(!name||!text)return alert('Заполните имя и отзыв');
+  const btn=el('rev-btn');
+  btn.disabled=true;btn.textContent='Отправка...';
+  const review={name,rating:curRate,date:new Date().toLocaleDateString('ru-RU'),text,status:'pending'};
+  try{
+    const res=await callEdge({
+      action:'review',
+      review,
+      text:'⭐ <b>Новый отзыв на сайте '+esc(cfg.comp)+' (ожидает модерации)!</b>\n👤 '+esc(name)+' ('+'★'.repeat(curRate)+')\n💬 '+esc(text)
+    });
+    if(res&&res.ok===true){
+      el('rn').value='';el('rt').value='';tRev();
+      alert('Спасибо! Ваш отзыв отправлен на проверку и появится на сайте после модерации.');
+    }else{
+      alert('Ошибка отправки: '+(res&&res.description?res.description:(res&&res.error?res.error:'попробуйте позже')));
+    }
+  }catch(e){
+    alert('Нет связи с сервером: '+e.message);
+  }finally{
+    btn.disabled=false;btn.textContent='Отправить на модерацию';
+  }
 }
 
 function rRev(st){
-const pub=revs.filter(r=>r.status!=='pending');
-const f=st==='all'?pub:pub.filter(r=>r.rating===st);
-$('rlist').innerHTML=f.length
-?f.map(r=>'<div class="card"><div class="cb"><div style="display:flex;justify-content:space-between"><span class="st">'+'★'.repeat(Number(r.rating)||5)+'☆'.repeat(5-(Number(r.rating)||5))+'</span><small style="color:var(--g)">'+esc(r.date||'')+'</small></div><div style="font-weight:700;margin:4px 0">'+esc(r.name)+'</div><p style="font-size:13px;color:var(--g)">'+esc(r.text)+'</p></div></div>').join('')
-:'<div class="empty">✍️ Отзывов на сайте пока нет — станьте первым клиентом, оставившим отзыв о нашей работе!</div>';
+  const f=st==='all'?revs:revs.filter(function(r){return r.rating===st;});
+  el('rlist').innerHTML=f.length
+  ?f.map(function(r){
+    return '<div class="card"><div class="cb"><div style="display:flex;justify-content:space-between"><span class="st">'+'★'.repeat(Number(r.rating)||5)+'☆'.repeat(5-(Number(r.rating)||5))+'</span><small style="color:var(--g)">'+esc(r.date||'')+'</small></div><div style="font-weight:700;margin:4px 0">'+esc(r.name)+'</div><p style="font-size:13px;color:var(--g)">'+esc(r.text)+'</p></div></div>';
+  }).join('')
+  :'<div class="empty">✍️ Отзывов на сайте пока нет — станьте первым клиентом, оставившим отзыв о нашей работе!</div>';
 }
 
 function bMsg(h,c,n,p){
-const rows=c.lines.length?c.lines.map((l,i)=>(i+1)+'. '+esc(l.name)+' ('+l.qty+' '+esc(l.unit)+' × '+l.rate.toLocaleString('ru-RU')+' ₽) = <b>'+l.cost.toLocaleString('ru-RU')+' ₽</b>').join('\n'):'Нужна консультация';
-return h+'\n🏢 <b>'+esc(cfg.comp)+'</b>\n👤 Клиент: '+esc(n||'Не указано')+'\n📞 Телефон: '+esc(p||'Не указан')+'\n🏠 Объект: '+esc(c.objName)+'\n💰 ИТОГО: <b>'+c.total.toLocaleString('ru-RU')+' ₽</b>\n\n📋 <b>Предварительная смета:</b>\n'+rows+'\n\n👷 Мастер: '+esc(cfg.mast);
+  const rows=c.lines.length?c.lines.map(function(l,i){
+    return (i+1)+'. '+esc(l.name)+' ('+l.qty+' '+esc(l.unit)+' × '+l.rate.toLocaleString('ru-RU')+' ₽) = <b>'+l.cost.toLocaleString('ru-RU')+' ₽</b>';
+  }).join('\n'):'Нужна консультация';
+  return h+'\n🏢 <b>'+esc(cfg.comp)+'</b>\n👤 Клиент: '+esc(n||'Не указано')+'\n📞 Телефон: '+esc(p||'Не указан')+'\n🏠 Объект: '+esc(c.objName)+'\n💰 ИТОГО: <b>'+c.total.toLocaleString('ru-RU')+' ₽</b>\n\n📋 <b>Предварительная смета:</b>\n'+rows+'\n\n👷 Мастер: '+esc(cfg.mast);
 }
 
 async function subLead(){
-const n=$('ln').value.trim()||'Не указано',p=$('lp').value.trim();
-if(!p)return alert('Укажите телефон!');
-const btn=$('sub-btn');
-btn.disabled=true;btn.textContent='Отправка...';
-try{
-const c=calc();
-const lead={date:new Date().toLocaleString('ru-RU'),name:n,phone:p,total:c.total.toLocaleString('ru-RU')+' ₽',details:c.lines.map(l=>l.name+' ('+l.qty+' '+l.unit+')').join(', ')};
-const text=bMsg('🔥 <b>НОВЫЙ ЗАКАЗ И СМЕТА С САЙТА!</b>',c,n,p);
-await Promise.race([
-callEdge({action:'lead',lead,text}),
-new Promise(r=>setTimeout(r,8000))
-]);
-alert('Спасибо! Заказ сохранён в CRM и отправлен мастеру.');
-$('ln').value='';$('lp').value='';
-}catch(e){
-alert('Заявка принята! Мастер скоро свяжется с вами.');
-}finally{
-btn.disabled=false;btn.textContent='Отправить заказ и смету мастеру';
-}
+  const n=el('ln').value.trim()||'Не указано',p=el('lp').value.trim();
+  if(!p)return alert('Укажите телефон!');
+  const btn=el('sub-btn');
+  btn.disabled=true;btn.textContent='Отправка...';
+  try{
+    const c=calc();
+    const lead={date:new Date().toLocaleString('ru-RU'),name:n,phone:p,total:c.total.toLocaleString('ru-RU')+' ₽',details:c.lines.map(function(l){return l.name+' ('+l.qty+' '+l.unit+')';}).join(', ')};
+    const text=bMsg('🔥 <b>НОВЫЙ ЗАКАЗ И СМЕТА С САЙТА!</b>',c,n,p);
+    const res=await callEdge({action:'lead',lead,text});
+    if(res&&res.ok===true){
+      alert('Спасибо! Заказ сохранён в CRM и отправлен мастеру.');
+      el('ln').value='';el('lp').value='';
+    }else{
+      alert('Не удалось отправить заявку. Пожалуйста, позвоните мастеру или напишите в WhatsApp.');
+    }
+  }catch(e){
+    alert('Нет связи с сервером. Пожалуйста, отправьте смету в WhatsApp или позвоните мастеру.');
+  }finally{
+    btn.disabled=false;btn.textContent='Отправить заказ и смету мастеру';
+  }
 }
 
 function sWA(){
-const c=calc();
-const ph=cfg.phone.replace(/\D/g,'');
-const txt='Здравствуйте, '+cfg.comp+'! Предварительная смета с сайта:\n'+c.lines.map(l=>'• '+l.name+' ('+l.qty+' '+l.unit+'): '+l.cost.toLocaleString('ru-RU')+' ₽').join('\n')+'\nИтого: '+c.total.toLocaleString('ru-RU')+' ₽';
-window.open(['https:/','wa.me',ph].join('/')+'?text='+encodeURIComponent(txt),'_blank');
+  const c=calc();
+  const ph=cfg.phone.replace(/\D/g,'');
+  const txt='Здравствуйте, '+cfg.comp+'! Предварительная смета с сайта:\n'+c.lines.map(function(l){return '• '+l.name+' ('+l.qty+' '+l.unit+'): '+l.cost.toLocaleString('ru-RU')+' ₽';}).join('\n')+'\nИтого: '+c.total.toLocaleString('ru-RU')+' ₽';
+  window.open(['https:/','wa.me',ph].join('/')+'?text='+encodeURIComponent(txt),'_blank');
 }
 
 function pDoc(type){
-const c=calc(),cl=$('ln').value.trim()||'____________________',dt=new Date().toLocaleDateString('ru-RU');
-const reqLine=cfg.req?'<p><b>Реквизиты:</b> '+esc(cfg.req)+'</p>':'';
-const rows=c.lines.length?c.lines.map((l,i)=>'<tr><td style="text-align:center">'+(i+1)+'</td><td>'+esc(l.name)+'</td><td style="text-align:center">'+l.qty+' '+esc(l.unit)+'</td><td style="text-align:right">'+l.rate.toLocaleString('ru-RU')+' ₽</td><td style="text-align:right"><b>'+l.cost.toLocaleString('ru-RU')+' ₽</b></td></tr>').join(''):'<tr><td>1</td><td>Комплексный ремонт ('+c.area+' м²)</td><td>1</td><td>—</td><td><b>'+c.total.toLocaleString('ru-RU')+' ₽</b></td></tr>';
-const tbl='<table><thead><tr><th>№</th><th>Наименование работ</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr></thead><tbody>'+rows+'</tbody></table>';
-$('print-area').innerHTML=type==='est'
-?'<h2>ПРЕДВАРИТЕЛЬНАЯ СМЕТА № '+Math.floor(Math.random()*900+100)+' от '+dt+'</h2><p><b>Исполнитель:</b> '+esc(cfg.comp)+' ('+esc(cfg.city)+'), тел. '+esc(cfg.phone)+' | <b>Мастер:</b> '+esc(cfg.mast)+'</p>'+reqLine+'<p><b>Заказчик:</b> '+esc(cl)+'</p>'+tbl+'<p style="text-align:right;font-size:14px;margin-top:8px"><b>ИТОГО: '+c.total.toLocaleString('ru-RU')+' ₽</b></p>'
-:'<h2>АКТ ВЫПОЛНЕННЫХ РАБОТ № '+Math.floor(Math.random()*900+100)+' от '+dt+'</h2><p><b>Подрядчик:</b> '+esc(cfg.comp)+' ('+esc(cfg.city)+'), тел. '+esc(cfg.phone)+' (Мастер: '+esc(cfg.mast)+')</p>'+reqLine+'<p><b>Заказчик:</b> '+esc(cl)+'</p>'+tbl+'<p style="text-align:right;font-size:14px;margin-top:8px"><b>ВСЕГО ВЫПОЛНЕНО: '+c.total.toLocaleString('ru-RU')+' ₽</b></p><p style="margin-top:8px">Работы выполнены полностью и в срок. Претензий Заказчик не имеет.</p><div style="display:flex;justify-content:space-between;margin-top:20px"><div>Подрядчик: ___________ / '+esc(cfg.mast)+' /</div><div>Заказчик: ___________</div></div>';
-window.print();
-}
-
-function oCRM(){$('crm').style.display='block';$('clog').style.display='block';$('cpan').style.display='none';$('pin').value='';}
-function cCRM(){$('crm').style.display='none';}
-
-async function reqCode(){
-const btn=$('req-code-btn');
-btn.disabled=true;btn.textContent='⏳ Отправка кода в Telegram...';
-try{
-const res=await callEdge({action:'request_code'});
-if(res&&res.ok===true){
-alert('✅ Одноразовый код отправлен в ваш Telegram-канал! Введите его в поле ниже.');
-}else{
-alert(res?.error||'Не удалось отправить код');
-}
-}catch(e){
-alert('Ошибка сети: '+e.message);
-}finally{
-btn.disabled=false;btn.textContent='📩 Получить одноразовый код в Telegram';
-}
-}
-
-async function chkPin(){
-const p=$('pin').value.trim();
-if(!p)return alert('Введите код из Telegram');
-const btn=$('login-btn');
-btn.disabled=true;btn.textContent='Проверка...';
-try{
-const res=await callEdge({action:'login',pin:p});
-if(res&&res.ok===true){
-sessionToken=res.token;
-leads=res.leads||[];
-if(Array.isArray(res.allRevs))revs=res.allRevs;
-$('clog').style.display='none';
-$('cpan').style.display='block';
-lCRM();
-}else{
-alert(res?.error||'Неверный код!');
-}
-}catch(e){
-alert('Ошибка соединения с сервером: '+e.message);
-}finally{
-btn.disabled=false;btn.textContent='Войти';
-}
-}
-
-function compressImg(file,cb){
-const r=new FileReader();
-r.onload=e=>{
-const img=new Image();
-img.onload=()=>{
-const canvas=document.createElement('canvas');
-const maxW=800;
-const scale=img.width>maxW?maxW/img.width:1;
-canvas.width=img.width*scale;
-canvas.height=img.height*scale;
-canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-cb(canvas.toDataURL('image/jpeg',0.75));
-};
-img.src=e.target.result;
-};
-r.readAsDataURL(file);
-}
-
-function addP(){
-const t=$('npt').value.trim(),d=$('npd').value.trim(),f=$('npf');
-if(!t||!d)return alert('Заполните название и описание');
-if(!f.files||!f.files[0])return alert('Выберите фотографию выполненного объекта');
-compressImg(f.files[0],async img=>{
-ports.unshift({title:t,desc:d,img});
-$('npt').value='';$('npd').value='';f.value='';
-rPorts();lCRM();await saveToCloud(true);
-});
-}
-
-async function bImp(rep){
-const raw=$('btxt').value.trim();if(!raw)return alert('Вставьте строки');
-const p=[];raw.split('\n').forEach((l,i)=>{const a=l.split('|').map(x=>x.trim());if(a.length>=4){const pr=parseInt(a[3].replace(/\D/g,''));if(a[1]&&!isNaN(pr))p.push({id:Date.now()+i,cat:a[0],name:a[1],unit:a[2]||'м²',price:pr});}});
-if(!p.length)return alert('Формат: Категория | Название | Ед. | Цена');
-cfg.prices=rep?p:[...cfg.prices,...p];if(rep)qtys={};$('btxt').value='';lCRM();init();await saveToCloud(true);alert('Загружено: '+p.length);
-}
-
-async function addPr(){
-const cat=$('nic').value.trim()||'Отделка',name=$('nin').value.trim(),unit=$('niu').value.trim()||'м²',price=parseInt($('nip').value);
-if(!name||isNaN(price))return alert('Введите название и цену');
-cfg.prices.push({id:Date.now(),cat,name,unit,price});$('nin').value='';$('nip').value='';lCRM();init();await saveToCloud(true);
-}
-
-function lCRM(){
-$('ccomp').value=cfg.comp;$('ccity').value=cfg.city;$('cphone').value=cfg.phone;$('cmast').value=cfg.mast;
-$('creq').value=cfg.req||'';$('cavito').value=cfg.avito||AVITO_DEF;
-$('ccos').value=cfg.pkg.cosmetic;$('ccap').value=cfg.pkg.capital;$('cdes').value=cfg.pkg.designer;
-$('lcnt').textContent=leads.length;
-$('lbox').innerHTML=leads.length?leads.map((l,i)=>'<div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>'+esc(l.name)+'</b> — <a href="tel:'+esc(l.phone)+'">'+esc(l.phone)+'</a> | <b>'+esc(l.total)+'</b><br><small style="color:var(--g)">'+esc(l.date)+' | '+esc(l.details)+'</small></div><button type="button" class="btn btn-x btn-s" onclick="leads.splice('+i+',1);lCRM();saveToCloud(true)">✕</button></div>').join(''):'Заявок пока нет';
-$('pcnt').textContent=ports.length;
-$('cpbox').innerHTML=ports.length?ports.map((p,i)=>'<div class="ib" style="display:flex;justify-content:space-between;align-items:center"><div><b>'+esc(p.title)+'</b><br><small>'+esc(p.desc)+'</small></div><button type="button" class="btn btn-x btn-s" onclick="ports.splice('+i+',1);rPorts();lCRM();saveToCloud(true)">✕</button></div>').join(''):'Фотографий пока нет';
-$('rcnt').textContent=revs.length;
-$('crbox').innerHTML=revs.length?revs.map((r,i)=>{
-const st=r.status==='pending'?'<span style="color:#d97706;font-weight:700">[⏳ На проверке]</span>':'<span style="color:#16a34a">[✅ Опубликован]</span>';
-const okBtn=r.status==='pending'?'<button type="button" class="btn btn-s" style="background:var(--ok)" onclick="revs['+i+'].status=\'approved\';lCRM();saveToCloud(true)">✅</button>':'';
-return '<div class="ib" style="display:flex;justify-content:space-between;align-items:center;gap:8px;'+(r.status==='pending'?'border-color:#f59e0b;background:#fffbeb':'')+'"><div><b>'+esc(r.name)+'</b> ('+(Number(r.rating)||5)+'★) '+st+'<br><small>'+esc(r.text)+'</small></div><div style="display:flex;gap:4px">'+okBtn+'<button type="button" class="btn btn-x btn-s" onclick="revs.splice('+i+',1);lCRM();saveToCloud(true)">✕</button></div></div>';
-}).join(''):'Отзывов пока нет';
-$('prcnt').textContent=cfg.prices.length;
-$('aprices').innerHTML=cfg.prices.map((p,i)=>'<div class="ar"><input class="fc" value="'+esc(p.cat)+'" onchange="cfg.prices['+i+'].cat=this.value;init()"><input class="fc" value="'+esc(p.name)+'" onchange="cfg.prices['+i+'].name=this.value;init()"><input class="fc" value="'+esc(p.unit)+'" onchange="cfg.prices['+i+'].unit=this.value;init()"><input type="number" class="fc" value="'+(Number(p.price)||0)+'" onchange="cfg.prices['+i+'].price=parseInt(this.value)||0;init()"><button type="button" class="btn btn-x btn-s" onclick="cfg.prices.splice('+i+',1);lCRM();init();saveToCloud(true)">✕</button></div>').join('');
-}
-
-function readFormToCfg(){
-cfg.comp=$('ccomp').value;
-cfg.city=$('ccity').value;
-cfg.phone=$('cphone').value;
-cfg.mast=$('cmast').value;
-cfg.req=$('creq').value.trim();
-cfg.avito=$('cavito').value.trim()||AVITO_DEF;
-cfg.pkg.cosmetic=parseInt($('ccos').value)||10000;
-cfg.pkg.capital=parseInt($('ccap').value)||12000;
-cfg.pkg.designer=parseInt($('cdes').value)||15000;
-}
-
-async function tTG(){
-try{
-const r=await callEdge({action:'test_tg',token:sessionToken,text:'✅ Тест от <b>'+esc(cfg.comp)+'</b>: 2FA-вход и уведомления работают!'});
-alert(r&&r.ok===true?'Успешно отправлено в Telegram-канал!':'Ошибка Telegram: '+(r?.description||r?.error));
-}catch(e){alert('Ошибка связи: '+e.message);}
-}
-
-function cpAv(){
-const txt='🔨 '+cfg.comp+' — ремонт под ключ ('+cfg.city+').\n✅ Калькулятор сметы: '+location.href+'\n🔵 Авито: '+(cfg.avito||AVITO_DEF)+'\n📞 Мастер ('+cfg.mast+'): '+cfg.phone;
-navigator.clipboard.writeText(txt).then(()=>alert('Скопировано!'));
+  const c=calc(),cl=el('ln').value.trim()||'____________________',dt=new Date().toLocaleDateString('ru-RU');
+  const reqLine=cfg.req?'<p><b>Реквизиты:</b> '+esc(cfg.req)+'</p>':'';
+  const rows=c.lines.length?c.lines.map(function(l,i){
+    return '<tr><td style="text-align:center">'+(i+1)+'</td><td>'+esc(l.name)+'</td><td style="text-align:center">'+l.qty+' '+esc(l.unit)+'</td><td style="text-align:right">'+l.rate.toLocaleString('ru-RU')+' ₽</td><td style="text-align:right"><b>'+l.cost.toLocaleString('ru-RU')+' ₽</b></td></tr>';
+  }).join(''):'<tr><td>1</td><td>Комплексный ремонт ('+c.area+' м²)</td><td>1</td><td>—</td><td><b>'+c.total.toLocaleString('ru-RU')+' ₽</b></td></tr>';
+  const tbl='<table><thead><tr><th>№</th><th>Наименование работ</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  el('print-area').innerHTML=type==='est'
+  ?'<h2>ПРЕДВАРИТЕЛЬНАЯ СМЕТА № '+Math.floor(Math.random()*900+100)+' от '+dt+'</h2><p><b>Исполнитель:</b> '+esc(cfg.comp)+' ('+esc(cfg.city)+'), тел. '+esc(cfg.phone)+' | <b>Мастер:</b> '+esc(cfg.mast)+'</p>'+reqLine+'<p><b>Заказчик:</b> '+esc(cl)+'</p>'+tbl+'<p style="text-align:right;font-size:14px;margin-top:8px"><b>ИТОГО: '+c.total.toLocaleString('ru-RU')+' ₽</b></p>'
+  :'<h2>АКТ ВЫПОЛНЕННЫХ РАБОТ № '+Math.floor(Math.random()*900+100)+' от '+dt+'</h2><p><b>Подрядчик:</b> '+esc(cfg.comp)+' ('+esc(cfg.city)+'), тел. '+esc(cfg.phone)+' (Мастер: '+esc(cfg.mast)+')</p>'+reqLine+'<p><b>Заказчик:</b> '+esc(cl)+'</p>'+tbl+'<p style="text-align:right;font-size:14px;margin-top:8px"><b>ВСЕГО ВЫПОЛНЕНО: '+c.total.toLocaleString('ru-RU')+' ₽</b></p><p style="margin-top:8px">Работы выполнены полностью и в срок. Претензий Заказчик не имеет.</p><div style="display:flex;justify-content:space-between;margin-top:20px"><div>Подрядчик: ___________ / '+esc(cfg.mast)+' /</div><div>Заказчик: ___________</div></div>';
+  window.print();
 }
 
 init();rPorts();rRev('all');loadFromCloud();
